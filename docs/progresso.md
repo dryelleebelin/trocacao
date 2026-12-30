@@ -1,12 +1,13 @@
 # Progresso
 
-**Agora:** etapa 1, base do projeto.
+**Agora:** etapa 2, regras do combo.
 
 Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual com `referencia/`; commits feitos; branch unida à `main` com `--no-ff`; este arquivo atualizado.
 
 ## Etapas
 
 ### 0. Preparação
+
 - [x] Pasta conferida, vazia
 - [x] Protótipo gravado em `referencia/prototipo.html`
 - [x] Protótipo usado no navegador, com capturas em 1280 × 900 e 390 × 800
@@ -15,12 +16,14 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 - [x] `chore: adiciona protótipo de referência e especificação`
 
 ### 1. Base do projeto
-- [ ] `chore: cria projeto React com TypeScript estrito`
-- [ ] `test: configura Vitest e Playwright`
-- [ ] `ci: verifica tipos, lint, testes e build`
-- [ ] Portão
+
+- [x] `chore: cria projeto React com TypeScript estrito`
+- [x] `test: configura Vitest e Playwright`
+- [x] `ci: verifica tipos, lint, testes e build`
+- [x] Portão
 
 ### 2. Regras do combo
+
 - [ ] `feat: identifica travas no fluxo do combo`
 - [ ] `feat: arruma golpes do mesmo lado`
 - [ ] `feat: completa pausas do combo`
@@ -28,6 +31,7 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 - [ ] Portão
 
 ### 3. Áudio
+
 - [ ] `feat: agenda sons pelo relógio de áudio`
 - [ ] `feat: sintetiza as oito armas`
 - [ ] `test: mede precisão do ritmo`
@@ -35,6 +39,7 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 - [ ] Portão
 
 ### 4. Compor
+
 - [ ] `feat: cria grade de oito tempos`
 - [ ] `feat: anima lutador no ritmo`
 - [ ] `feat: mostra e corrige travas`
@@ -44,24 +49,28 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 - [ ] Portão
 
 ### 5. Guardar e compartilhar
+
 - [ ] `feat: guarda combos no aparelho`
 - [ ] `feat: compartilha combo por link`
 - [ ] `test: valida códigos inválidos e antigos`
 - [ ] Portão
 
 ### 6. Treinar
+
 - [ ] `feat: controla rounds e descanso`
 - [ ] `feat: cria tela de treino`
 - [ ] `feat: mantém tela acesa no treino`
 - [ ] Portão
 
 ### 7. Sem internet
+
 - [ ] `feat: instala e funciona sem internet`
 - [ ] `feat: avisa sobre versão nova`
 - [ ] `test: cobre uso offline`
 - [ ] Portão
 
 ### 8. Refinamento
+
 - [ ] Todos os estados com desenho próprio
 - [ ] `fix(a11y): ...`
 - [ ] `perf: ...`
@@ -71,6 +80,7 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 - [ ] Portão
 
 ### 9. Publicação
+
 - [ ] `docs: escreve README com decisões e limites`, com vídeo curto ou GIF
 - [ ] Deploy na Vercel e teste no endereço público
 - [ ] `chore: prepara versão 1.0.0` e marca `v1.0.0`
@@ -78,6 +88,7 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 - [ ] Portão
 
 ## Depende da Dryelle
+
 - [ ] Criar o repositório vazio no GitHub e passar o endereço
 - [ ] Criar o projeto na Vercel
 - [ ] Revisar as regras de fluxo com o treinador
@@ -88,6 +99,7 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 A prova de cada um entra ao lado quando existir.
 
 **Funcionalidade**
+
 - [ ] Montar, tocar, arrumar, completar, desfazer, guardar, compartilhar e treinar no endereço público
 - [ ] Valores da seção 4 exatos
 - [ ] Som sem atraso acumulado em 2 minutos, até 5 ms, com registro por navegador
@@ -96,31 +108,37 @@ A prova de cada um entra ao lado quando existir.
 - [ ] Sem áudio, armazenamento ou Wake Lock, o resto funciona
 
 **Desempenho**
+
 - [ ] Lighthouse no celular: desempenho 95+, acessibilidade 100, boas práticas 95+, SEO 95+
 - [ ] Animação a 60 quadros por segundo
 - [ ] JavaScript inicial de até 120 KB comprimido
 
 **Qualidade visual**
+
 - [ ] Fidelidade à referência em 1280 e 390 px
 - [ ] Todos os estados com desenho próprio
 - [ ] Ícone, título, descrição e imagem de compartilhamento próprios
 
 **Responsividade**
+
 - [ ] Sem rolagem horizontal nem texto cortado nas sete larguras e com zoom de 200%
 
 **Acessibilidade**
+
 - [ ] Tudo pelo teclado, com foco visível e ordem lógica
 - [ ] Zero violação do axe
 - [ ] Contraste de 4,5:1 e 3:1, e nada só pela cor
 - [ ] Mudanças anunciadas e movimento reduzido respeitado
 
 **Código e testes**
+
 - [ ] TypeScript estrito, sem código morto e sem aviso no console
 - [ ] Regras com 90% de linhas cobertas ou mais
 - [ ] Playwright em Chromium, Firefox e WebKit, computador e celular
 - [ ] GitHub Actions verde
 
 **Entrega**
+
 - [ ] No ar na Vercel, testado no endereço público
 - [ ] README completo
 - [ ] Nenhum segredo no histórico do Git
