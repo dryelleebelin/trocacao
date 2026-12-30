@@ -1,8 +1,16 @@
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  align-items: center;
   padding: 22px 32px 14px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+}
+
+.body {
+  margin-block: auto;
 }
 
 .summary {
@@ -11,6 +19,8 @@
 
 .hero h1,
 .summary h1 {
+  display: grid;
+  align-items: end;
   min-height: 2.04em;
   margin: 18px 0 12px;
   font-size: clamp(28px, 3.4vw, 46px);
@@ -51,12 +61,14 @@
 .guard {
   display: block;
   width: 100%;
-  height: 340px;
+  height: var(--stage-height);
 }
 
 .panel {
   display: grid;
+  flex: 1;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: center;
   gap: 24px;
   margin: 0;
   padding: 24px 32px 28px;
@@ -78,7 +90,8 @@
 
 .number {
   margin: 0;
-  font-size: clamp(56px, 9.5vw, 148px);
+  /* O que sobra da coluna depois dos dois botões. */
+  font-size: clamp(48px, 14.6vw - 72px, 148px);
   font-weight: 900;
   font-stretch: 100%;
   line-height: 0.95;
@@ -87,8 +100,43 @@
 }
 
 .buttons {
-  display: grid;
-  gap: 4px;
+  display: flex;
+  gap: 8px;
+}
+
+/* Alvo maior que o comum: quem mexe aqui já pode estar de luva. */
+.buttons button {
+  width: 52px;
+  height: 52px;
+  box-shadow: inset 0 0 0 2px var(--faded);
+}
+
+.buttons button:disabled {
+  box-shadow: none;
+}
+
+.plan {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 3px;
+  height: 44px;
+  margin-top: 8px;
+}
+
+.plan span {
+  flex: 0 0 0;
+  border-radius: 3px;
+  background: var(--pad-dim);
+  transition: flex-grow 240ms cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.plan .fight {
+  overflow: hidden;
+  background: var(--gold);
+  color: var(--on-gold);
+  font-weight: 800;
+  line-height: 44px;
+  text-align: center;
 }
 
 .footnote {
@@ -113,6 +161,19 @@
     min-height: 0;
   }
 
+  .panel {
+    flex: none;
+  }
+
+  .plan {
+    height: 32px;
+    margin-top: 2px;
+  }
+
+  .plan .fight {
+    line-height: 32px;
+  }
+
   .guard {
     height: 200px;
     order: -1;
@@ -131,16 +192,22 @@
   }
 
   .figure {
-    grid-template-columns: 96px minmax(0, 1fr) auto;
+    grid-template-columns: 78px minmax(0, 1fr) auto;
     justify-content: stretch;
+    gap: 10px;
   }
 
   .figureLabel {
     grid-column: auto;
   }
 
-  .buttons {
-    grid-auto-flow: column;
+  .number {
+    font-size: clamp(50px, 14.5vw, 80px);
+  }
+
+  .buttons button {
+    width: 48px;
+    height: 48px;
   }
 
   .footnote {
@@ -156,5 +223,18 @@
     min-width: 0;
     min-height: calc(var(--bar-height) - 12px);
     margin: 0;
+  }
+}
+
+/* Tela baixa: celular deitado ou zoom de 200%. */
+@media (max-width: 820px) and (max-height: 520px) {
+  .guard {
+    height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan span {
+    transition: none;
   }
 }

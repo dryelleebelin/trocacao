@@ -1,6 +1,6 @@
-import { useState } from "react"
+import { Fragment, useState } from "react"
 import { useCombo } from "../../app/combo-context.ts"
-import { library } from "../../app/library.ts"
+import { useLibrary } from "../../app/library.ts"
 import { usePreferences } from "../../app/preferences.ts"
 import { paths } from "../../app/router.ts"
 import { SiteHeader } from "../../app/SiteHeader.tsx"
@@ -35,6 +35,7 @@ const nowhere = () => null
 export function TrainingSetup() {
   const heading = usePageHeading("Treinar")
   const { combo, savedId } = useCombo()
+  const { combos } = useLibrary()
   const { countIn } = usePreferences()
   const [config, setConfig] = useState(() => readLocal("rounds", isRoundsConfig) ?? DEFAULT_ROUNDS)
   const empty = combo.steps.every((step) => step === null)
@@ -48,34 +49,38 @@ export function TrainingSetup() {
   return (
     <>
       <div className={styles.hero}>
-        <section>
+        <section className={styles.intro}>
           <SiteHeader hasAction />
-          <h1 ref={heading} tabIndex={-1}>
-            {formatDuration(totalSeconds(config))} de treino
-          </h1>
-          {empty ? (
-            <p>
-              O combo está vazio. <Link href={paths.compose}>Monte um em Compor</Link> ou{" "}
-              <Link href={paths.library}>abra um guardado</Link> para treinar.
-            </p>
-          ) : (
-            <div className={styles.combo}>
-              <ComboStrip combo={combo} />
+          <div className={styles.body}>
+            <h1 ref={heading} tabIndex={-1}>
+              {formatDuration(totalSeconds(config))} de treino
+            </h1>
+            {empty ? (
               <p>
-                <strong>{library.find(savedId)?.name ?? suggestName(combo)}</strong>
-                <br />
-                {combo.bpm} batidas por minuto. <Link href={paths.library}>Trocar combo</Link>
+                O combo está vazio. <Link href={paths.compose}>Monte um em Compor</Link> ou{" "}
+                <Link href={paths.library}>abra um guardado</Link> para treinar.
               </p>
-            </div>
-          )}
-          <Button
-            tone="gold"
-            className={styles.start}
-            disabled={empty}
-            onClick={() => void training.start(config, { countIn })}
-          >
-            Começar
-          </Button>
+            ) : (
+              <div className={styles.combo}>
+                <ComboStrip combo={combo} />
+                <p>
+                  <strong>
+                    {combos.find(({ id }) => id === savedId)?.name ?? suggestName(combo)}
+                  </strong>
+                  <br />
+                  {combo.bpm} batidas por minuto. <Link href={paths.library}>Trocar combo</Link>
+                </p>
+              </div>
+            )}
+            <Button
+              tone="gold"
+              className={styles.start}
+              disabled={empty}
+              onClick={() => void training.start(config, { countIn })}
+            >
+              Começar
+            </Button>
+          </div>
         </section>
         <Fighter
           className={styles.guard}
@@ -121,6 +126,7 @@ export function TrainingSetup() {
             </div>
           )
         })}
+        <RoundsPlan config={config} />
       </section>
       <p className={styles.footnote}>
         O sino abre e fecha cada round, e o taco avisa os últimos 10 segundos. A tela fica acesa
@@ -129,3 +135,17 @@ export function TrainingSetup() {
     </>
   )
 }
+
+/** O treino inteiro em uma linha: cada round e cada descanso com a largura do tempo que levam. */
+const RoundsPlan = ({ config }: { readonly config: RoundsConfig }) => (
+  <div className={styles.plan} aria-hidden="true">
+    {Array.from({ length: config.rounds }, (_, index) => (
+      <Fragment key={index}>
+        {index > 0 && <span style={{ flexGrow: config.restSeconds }} />}
+        <span className={styles.fight} style={{ flexGrow: config.fightSeconds }}>
+          {index + 1}
+        </span>
+      </Fragment>
+    ))}
+  </div>
+)
