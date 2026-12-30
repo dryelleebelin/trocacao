@@ -1,6 +1,6 @@
 {
   "name": "trocacao",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Bateria eletrônica de Muay Thai: monte combos, ouça o ritmo e descubra onde o corpo trava.",
   "type": "module",
