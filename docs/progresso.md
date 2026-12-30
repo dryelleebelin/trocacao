@@ -102,10 +102,10 @@ A prova de cada um entra ao lado quando existir.
 
 - [ ] Montar, tocar, arrumar, completar, desfazer, guardar, compartilhar e treinar no endereço público. **Falta:** publicar. No build local, os testes de navegador passam
 - [x] Valores da seção 4 exatos. **Prova:** `npm test`, em `src/domain/combo/`
-- [x] Som sem atraso acumulado em 2 minutos, até 5 ms, com registro por navegador. **Prova:** `npm run test:audio`, refeito em 30/12/2026 com o código final: 0 de 320 tempos perdidos, até 0,02 ms. Safari sem medição
+- [x] Som sem atraso acumulado em 2 minutos, até 5 ms, com registro por navegador. **Prova:** `npm run test:audio`, 0 de 320 tempos perdidos e até 0,02 ms. Página livre e ocupada refeitas em 30/12/2026; com a aba oculta, vale a medição da etapa 3. Sem medição: Firefox com a aba oculta e Safari
 - [x] Treino completo termina no tempo certo, mesmo com pausas. **Prova:** round real de 1 minuto com pausa de 5 s, 5 ms de desvio; `e2e/train.spec.ts`
 - [ ] Tudo funciona em modo avião depois da primeira visita. **Falta:** conferir no celular. `e2e/offline.spec.ts` passa nos três navegadores, com o servidor derrubado
-- [x] Sem áudio, armazenamento ou Wake Lock, o resto funciona. **Prova:** `e2e/compose.spec.ts`, `library.spec.ts` e `wake-lock.spec.ts`
+- [x] Sem áudio, armazenamento ou Wake Lock, o resto funciona. **Prova:** `e2e/access.spec.ts`, `library.spec.ts` e `wake-lock.spec.ts`
 
 **Desempenho**
 
@@ -127,14 +127,14 @@ A prova de cada um entra ao lado quando existir.
 
 - [x] Tudo pelo teclado, com foco visível e ordem lógica. **Prova:** `e2e/keyboard.spec.ts` e `compose.spec.ts`, em Chromium e Firefox
 - [x] Zero violação do axe. **Prova:** todas as telas e estados principais, nos três navegadores
-- [x] Contraste de 4,5:1 e 3:1, e nada só pela cor. **Prova:** medido pixel a pixel em `e2e/contrast.spec.ts`
-- [x] Mudanças anunciadas e movimento reduzido respeitado. **Prova:** `e2e/compose.spec.ts`
+- [ ] Contraste de 4,5:1 e 3:1, e nada só pela cor. **Falta:** decidir a cor do lutador. Texto, casas, controles e foco passam em `e2e/contrast.spec.ts`. A silhueta, com as cores da especificação, vai de 2,0 a 4,2:1 sobre o cetim; short e luvas passam de 3:1
+- [x] Mudanças anunciadas e movimento reduzido respeitado. **Prova:** `e2e/access.spec.ts`
 
 **Código e testes**
 
 - [x] TypeScript estrito, sem código morto e sem aviso no console. **Prova:** `tsc -b`, `knip` e o console conferido em todo teste de navegador
 - [x] Regras com 90% de linhas cobertas ou mais. **Prova:** `npm run test:coverage`
-- [x] Playwright em Chromium, Firefox e WebKit, computador e celular. **Prova:** 270 passam em 30/12/2026, e 18 são pulados com o motivo escrito
+- [x] Playwright em Chromium, Firefox e WebKit, computador e celular. **Prova:** 307 passam em 30/12/2026, e 28 são pulados com o motivo escrito
 - [ ] GitHub Actions verde. **Falta:** enviar ao GitHub
 
 **Entrega**
@@ -196,16 +196,18 @@ Lado a lado em 1280 × 900 e 390 × 800: mesma composição, cores, fontes e med
 
 Antes e depois em `docs/visual/antes-e-depois.png`. O que a revisão crítica achou e o que mudou:
 
-| Problema                                                        | Correção                                                       |
-| --------------------------------------------------------------- | -------------------------------------------------------------- |
-| A barra do lado parecia um cursor de texto                      | A casa arredonda do lado que bate                              |
-| Toda miniatura de combo sem trava era igual                     | A altura da marca agora diz o golpe                            |
-| Metade da tela vazia em monitor alto, sobretudo em Treinar      | Lutador e grade crescem com a altura; o treino virou uma linha |
-| Botões de mais e menos soltos e em ordem estranha               | Lado a lado, com contorno e 52 px                              |
-| O cabeçalho pulava ao trocar de tela                            | Fica fixo no alto em todas                                     |
-| Treinar mostrava o nome sugerido, e não o do combo guardado     | Espera os combos guardados abrirem                             |
-| O nome sugerido ao guardar emendava com o que a pessoa digitava | Vem selecionado                                                |
-| Golpe de nome longo cortado no treino com a tela baixa          | A letra acompanha a largura                                    |
+| Problema                                                                   | Correção                                                       |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| A barra do lado parecia um cursor de texto                                 | A casa arredonda do lado que bate                              |
+| Toda miniatura de combo sem trava era igual                                | A altura da marca agora diz o golpe                            |
+| Metade da tela vazia em monitor alto, sobretudo em Treinar                 | Lutador e grade crescem com a altura; o treino virou uma linha |
+| Botões de mais e menos soltos e em ordem estranha                          | Lado a lado, com contorno e 52 px                              |
+| O cabeçalho pulava ao trocar de tela                                       | Fica fixo no alto em todas                                     |
+| Treinar mostrava o nome sugerido, e não o do combo guardado                | Espera os combos guardados abrirem                             |
+| O nome sugerido ao guardar emendava com o que a pessoa digitava            | Vem selecionado                                                |
+| Golpe de nome longo cortado no treino com a tela baixa                     | A letra acompanha a largura                                    |
+| Contorno de foco escuro nos botões claros, e cortado pela grade no celular | Creme em toda parte, com espaço para aparecer inteiro          |
+| "Completar" não dizia ao leitor de tela qual golpe entrou                  | O anúncio diz o tempo e o golpe                                |
 
 Desempenho, em servidor local com compressão. O número que vale é o do endereço público, na etapa 9.
 
