@@ -10,6 +10,7 @@
     "playwright.config.ts",
     "playwright.audio.config.ts",
     "e2e",
-    "tests-audio"
+    "tests-audio",
+    "scripts"
   ]
 }

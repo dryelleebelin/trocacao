@@ -1,6 +1,6 @@
 # Progresso
 
-**Agora:** etapa 7, sem internet.
+**Agora:** etapa 8, refinamento.
 
 Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual com `referencia/`; commits feitos; branch unida à `main` com `--no-ff`; este arquivo atualizado.
 
@@ -64,10 +64,10 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 
 ### 7. Sem internet
 
-- [ ] `feat: instala e funciona sem internet`
-- [ ] `feat: avisa sobre versão nova`
-- [ ] `test: cobre uso offline`
-- [ ] Portão
+- [x] `feat: instala e funciona sem internet`
+- [x] `feat: avisa sobre versão nova`
+- [x] `test: cobre uso offline`
+- [x] Portão
 
 ### 8. Refinamento
 
@@ -185,3 +185,9 @@ Lado a lado em 1280 × 900 e 390 × 800: mesma composição, cores, fontes e med
 - **"Tocar" fixo embaixo no celular**: fica sempre ao alcance do polegar.
 - **Faixa abaixo da grade** para base, metrônomo, contagem e volume, que o protótipo não tinha.
 - **O golpe começa antes da batida** e chega esticado junto com o som. No protótipo, ele saía na batida e chegava atrasado.
+
+## Sem internet (30/12/2026)
+
+- O teste derruba o servidor de verdade, em vez de simular: depois da primeira visita, compor, guardar, abrir link e treinar funcionam nos três navegadores.
+- Defeito achado pelo teste: na sessão da primeira visita, a versão nova entrava e recarregava a página sem perguntar. Corrigido com `clientsClaim`.
+- `npm audit` aponta 4 avisos moderados em `glob` e `minimatch`, que vêm do `workbox-build`. Só rodam no build, com caminhos do próprio projeto, e não vão para o navegador.

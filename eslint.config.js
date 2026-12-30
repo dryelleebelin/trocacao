@@ -56,9 +56,14 @@ export default defineConfig([
       "*.config.{js,ts}",
       "e2e/**/*.ts",
       "tests-audio/**/*.ts",
-      "scripts/**/*.mjs",
+      "scripts/**/*.ts",
       "tests-audio/**/*.mjs",
     ],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
+  },
+  {
+    // O Playwright exige um objeto como primeiro parâmetro, mesmo sem usar nada dele.
+    files: ["e2e/**/*.ts"],
+    rules: { "no-empty-pattern": ["error", { allowObjectPatternsAsParameters: true }] },
   },
 ])

@@ -39,8 +39,8 @@ export function TrainingSummary({ workout, hits }: TrainingSnapshot) {
           <Button
             tone="cream"
             onClick={() => {
-              training.close()
               navigate(paths.compose)
+              training.close()
             }}
           >
             Voltar para Compor
