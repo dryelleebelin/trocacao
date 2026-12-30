@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from "react"
+import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react"
 import { weaponLabels } from "../../config/labels.ts"
 import { STEP_COUNT, type Combo } from "../../domain/combo/combo.ts"
 import { WEAPONS, sideOf, type Weapon } from "../../domain/combo/weapons.ts"
@@ -24,9 +24,24 @@ export function StepGrid({ combo, blocks, moves, playing, getPosition, onToggle 
   useCurrentBeat(gridRef, playing, getPosition)
   useMoveAnimation(gridRef, moves)
 
+  const [cursor, setCursor] = useState({ row: 0, column: 0 })
+  const moveCursor = (event: KeyboardEvent) => {
+    const next = nextCell(event, cursor)
+    if (!next) return
+    event.preventDefault()
+    setCursor(next)
+    cellAt(gridRef.current, next.row, next.column)?.focus()
+  }
+
   return (
     <div className={styles.panel}>
-      <div ref={gridRef} className={styles.grid} role="grid" aria-label="Sequência de oito tempos.">
+      <div
+        ref={gridRef}
+        className={styles.grid}
+        role="grid"
+        aria-label="Sequência de oito tempos. Use as setas para andar pela grade."
+        onKeyDown={moveCursor}
+      >
         <div className={styles.row} role="row">
           <span role="columnheader">
             <span className="sr-only">Arma</span>
@@ -56,6 +71,10 @@ export function StepGrid({ combo, blocks, moves, playing, getPosition, onToggle 
                     data-column={index}
                     aria-pressed={active}
                     aria-label={`${weaponLabels[weapon].full}, tempo ${index + 1}${blocked ? ", trava" : ""}`}
+                    tabIndex={cursor.row === row && cursor.column === index ? 0 : -1}
+                    onFocus={() => {
+                      setCursor({ row, column: index })
+                    }}
                     onClick={() => {
                       onToggle(index, weapon)
                     }}
@@ -77,8 +96,31 @@ export function StepGrid({ combo, blocks, moves, playing, getPosition, onToggle 
   )
 }
 
+type Cell = { readonly row: number; readonly column: number }
+
 const cellAt = (grid: HTMLElement | null, row: number, column: number) =>
   grid?.querySelector<HTMLButtonElement>(`button[data-row="${row}"][data-column="${column}"]`)
+
+function nextCell(event: KeyboardEvent, { row, column }: Cell): Cell | null {
+  const lastRow = WEAPONS.length - 1
+  const lastColumn = STEP_COUNT - 1
+  switch (event.key) {
+    case "ArrowUp":
+      return { row: Math.max(0, row - 1), column }
+    case "ArrowDown":
+      return { row: Math.min(lastRow, row + 1), column }
+    case "ArrowLeft":
+      return { row, column: Math.max(0, column - 1) }
+    case "ArrowRight":
+      return { row, column: Math.min(lastColumn, column + 1) }
+    case "Home":
+      return { row: event.ctrlKey ? 0 : row, column: 0 }
+    case "End":
+      return { row: event.ctrlKey ? lastRow : row, column: lastColumn }
+    default:
+      return null
+  }
+}
 
 /** Acende a coluna que está soando. Escreve direto no DOM para não redesenhar o React a cada quadro. */
 function useCurrentBeat(
