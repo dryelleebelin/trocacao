@@ -6,6 +6,7 @@ import styles from "./SiteHeader.module.css"
 
 const LINKS = [
   { href: paths.compose, label: "Compor" },
+  { href: paths.train, label: "Treinar" },
   { href: paths.library, label: "Combos" },
 ]
 

@@ -190,3 +190,13 @@ test("em segundo plano, um travamento de 1 segundo não perde nenhum golpe", asy
     0, 1, 2, 3, 4,
   ])
 })
+
+test("um sinal soa sem o combo e não é cancelado quando ele para", async () => {
+  await player.open()
+  expect(player.getSnapshot().status).toBe("stopped")
+  player.signal("bell", 3, 0.5)
+  player.stop()
+  expect(played.map(({ cue }) => cue)).toEqual(Array(3).fill({ kind: "signal", signal: "bell" }))
+  expect((played[2]?.time ?? 0) - (played[0]?.time ?? 0)).toBeCloseTo(1)
+  expect(played.every(({ cancelled }) => !cancelled)).toBe(true)
+})

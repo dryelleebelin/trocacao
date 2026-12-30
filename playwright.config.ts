@@ -13,7 +13,7 @@ export default defineConfig({
   retries: isCI ? 1 : 0,
   reporter: isCI ? [["list"], ["html", { open: "never" }]] : "list",
   use: {
-    baseURL: `http://localhost:${PORT}`,
+    baseURL: `http://127.0.0.1:${PORT}`,
     locale: "pt-BR",
     trace: "retain-on-failure",
   },
@@ -26,8 +26,8 @@ export default defineConfig({
     { name: "webkit-celular", use: { ...devices["Desktop Safari"], ...phone } },
   ],
   webServer: {
-    command: `npm run preview -- --port ${PORT} --strictPort`,
-    url: `http://localhost:${PORT}`,
+    command: `npm run preview -- --port ${PORT} --strictPort --host 127.0.0.1`,
+    url: `http://127.0.0.1:${PORT}`,
     reuseExistingServer: !isCI,
   },
 })

@@ -6,11 +6,12 @@ import {
   type Stance,
   type Weapon,
 } from "../domain/combo/weapons.ts"
-import { CLICK, PITCHES, VOICES, type Voice } from "./voices.ts"
+import { CLICK, PITCHES, SIGNALS, VOICES, type Voice } from "./voices.ts"
 
 export type Cue =
   | { readonly kind: "hit"; readonly weapon: Weapon; readonly stance: Stance }
   | { readonly kind: "click"; readonly accent: boolean }
+  | { readonly kind: "signal"; readonly signal: "bell" | "clapper" }
 
 const PAN = 0.35
 const SILENCE = 0.0001
@@ -55,6 +56,8 @@ function resolve(cue: Cue): { voice: Voice; pitch: number; pan: number } {
       }
     case "click":
       return { voice: CLICK[cue.accent ? "accent" : "plain"], pitch: 0, pan: 0 }
+    case "signal":
+      return { voice: SIGNALS[cue.signal], pitch: 0, pan: 0 }
   }
 }
 

@@ -30,6 +30,8 @@ export const COUNT_IN_BEATS = 4
 /** Folga para o primeiro som não nascer atrasado, mesmo com a página ocupada. */
 const START_DELAY_SECONDS = 0.1
 
+const SIGNAL_DELAY_SECONDS = 0.03
+
 const STOPPED: PlayerSnapshot = { status: "stopped", silent: false }
 
 /** Toca o combo. Vive fora do React, que só lê o estado e a posição. */
@@ -131,6 +133,21 @@ export class Player {
     for (const { time, cancel } of this.pending) if (time > now) cancel()
     this.pending = []
     this.publish(STOPPED)
+  }
+
+  /** Abre o som sem tocar o combo. Também precisa vir de um toque ou clique. */
+  async open(): Promise<void> {
+    await this.openOutput()
+  }
+
+  /** Toca um sinal por cima de tudo, várias vezes seguidas se for o caso. */
+  signal(signal: "bell" | "clapper", times: number, gapSeconds: number): void {
+    const { output } = this
+    if (!output) return
+    const start = output.now() + SIGNAL_DELAY_SECONDS
+    for (let index = 0; index < times; index++) {
+      output.play({ kind: "signal", signal }, start + index * gapSeconds)
+    }
   }
 
   resume(): void {

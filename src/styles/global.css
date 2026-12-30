@@ -177,7 +177,7 @@ input[type="range"]::-moz-range-thumb {
     --bar-height: 68px;
   }
 
-  main {
+  main:has(nav) {
     padding-bottom: calc(var(--bar-height) + env(safe-area-inset-bottom));
   }
 

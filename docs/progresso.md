@@ -1,6 +1,6 @@
 # Progresso
 
-**Agora:** etapa 6, treinar.
+**Agora:** etapa 7, sem internet.
 
 Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual com `referencia/`; commits feitos; branch unida à `main` com `--no-ff`; este arquivo atualizado.
 
@@ -57,10 +57,10 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 
 ### 6. Treinar
 
-- [ ] `feat: controla rounds e descanso`
-- [ ] `feat: cria tela de treino`
-- [ ] `feat: mantém tela acesa no treino`
-- [ ] Portão
+- [x] `feat: controla rounds e descanso`
+- [x] `feat: cria tela de treino`
+- [x] `feat: mantém tela acesa no treino`
+- [x] Portão
 
 ### 7. Sem internet
 

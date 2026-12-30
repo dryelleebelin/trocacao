@@ -18,6 +18,10 @@ export async function expectTextContrast(page: Page, widths = WIDTHS): Promise<v
 }
 
 async function measure(page: Page): Promise<Measure[]> {
+  // A troca de fonte muda a posição do texto entre a leitura e a captura.
+  await page.evaluate(async () => {
+    await document.fonts.ready
+  })
   // O que é fixo cobriria outros textos na captura da página inteira.
   const layout = await page.addStyleTag({ content: "main * { position: static !important }" })
   await layout.evaluate((style) => {

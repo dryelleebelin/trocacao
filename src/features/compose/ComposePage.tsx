@@ -2,6 +2,7 @@ import { useEffect, useEffectEvent, useState, useSyncExternalStore } from "react
 import { useCombo } from "../../app/combo-context.ts"
 import { player } from "../../app/player.ts"
 import { usePreferences } from "../../app/preferences.ts"
+import { SoundNotice } from "../../app/SoundNotice.tsx"
 import { SiteHeader } from "../../app/SiteHeader.tsx"
 import { weaponLabels } from "../../config/labels.ts"
 import { analyze } from "../../domain/combo/flow.ts"
@@ -25,7 +26,7 @@ const INITIAL_STEP = 4
 
 export function ComposePage() {
   const { state, combo, dispatch } = useCombo()
-  const { status, silent } = useSyncExternalStore(player.subscribe, player.getSnapshot)
+  const { status } = useSyncExternalStore(player.subscribe, player.getSnapshot)
   const [shownStep, setShownStep] = useState(INITIAL_STEP)
   const { countIn } = usePreferences()
   const heading = usePageHeading("")
@@ -149,24 +150,7 @@ export function ComposePage() {
             }
           />
           <CountIn playing={playing} getPosition={getPosition} />
-          {status === "interrupted" && (
-            <p className={styles.alert} role="alert">
-              O som foi interrompido.
-              <Button
-                tone="gold"
-                onClick={() => {
-                  player.resume()
-                }}
-              >
-                Continuar
-              </Button>
-            </p>
-          )}
-          {silent && (
-            <p className={styles.alert} role="alert">
-              O navegador não liberou o som. O combo segue em silêncio.
-            </p>
-          )}
+          <SoundNotice />
         </div>
       </div>
       <StepGrid

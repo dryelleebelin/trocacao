@@ -1,0 +1,160 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  padding: 22px 32px 14px;
+}
+
+.summary {
+  padding: 22px 32px 40px;
+}
+
+.hero h1,
+.summary h1 {
+  min-height: 2.04em;
+  margin: 18px 0 12px;
+  font-size: clamp(28px, 3.4vw, 46px);
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+
+.hero h1:focus-visible,
+.summary h1:focus-visible {
+  outline: none;
+}
+
+.summary h1 {
+  min-height: 0;
+}
+
+.hero a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+.combo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  /* O mesmo espaço da explicação em Compor, para nada pular ao trocar de tela. */
+  min-height: 4.4em;
+}
+
+.start {
+  min-width: 200px;
+  margin-top: 14px;
+}
+
+.guard {
+  display: block;
+  width: 100%;
+  height: 340px;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 24px 32px 28px;
+  background: var(--wine);
+}
+
+.figure {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: start;
+  align-items: center;
+  gap: 4px 14px;
+}
+
+.figureLabel {
+  grid-column: 1 / -1;
+  font-weight: 700;
+}
+
+.number {
+  margin: 0;
+  font-size: clamp(56px, 9.5vw, 148px);
+  font-weight: 900;
+  font-stretch: 100%;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.buttons {
+  display: grid;
+  gap: 4px;
+}
+
+.footnote {
+  max-width: 70ch;
+  padding: 18px 32px 28px;
+}
+
+.summaryActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px 16px 16px;
+  }
+
+  .hero h1 {
+    min-height: 0;
+  }
+
+  .guard {
+    height: 200px;
+    order: -1;
+  }
+
+  .summary {
+    padding: 18px 16px 28px;
+    /* O véu do celular começa abaixo do lutador. Aqui o texto já começa no alto. */
+    background: linear-gradient(var(--veil) 180px, transparent 260px);
+  }
+
+  .panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .figure {
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    justify-content: stretch;
+  }
+
+  .figureLabel {
+    grid-column: auto;
+  }
+
+  .buttons {
+    grid-auto-flow: column;
+  }
+
+  .footnote {
+    padding: 16px;
+  }
+
+  .start {
+    position: fixed;
+    z-index: 5;
+    right: 8px;
+    bottom: calc(6px + env(safe-area-inset-bottom));
+    width: calc(48% - 16px);
+    min-width: 0;
+    min-height: calc(var(--bar-height) - 12px);
+    margin: 0;
+  }
+}
