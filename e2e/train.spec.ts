@@ -152,3 +152,30 @@ test("contraste nos ajustes, no round, no descanso e no resumo", async ({ page, 
   await expect(heading(page)).toHaveText("Treino completo")
   await expectTextContrast(page, widths)
 })
+
+test("o nome mais longo cabe inteiro, deitado, em pé e na televisão", async ({ page }) => {
+  // Cotovelo esquerdo no tempo 1, e nada mais.
+  await page.goto("/?c=130000000o096")
+  await page.getByRole("link", { name: "Treinar" }).click()
+  await page.getByRole("button", { name: "Começar" }).click()
+  const strike = page.getByText("Cotovelo esquerdo", { exact: true })
+  for (const [width, height] of [
+    [360, 640],
+    [390, 800],
+    [640, 450],
+    [800, 360],
+    [768, 1024],
+    [1024, 768],
+    [1280, 900],
+    [1920, 1080],
+  ] as const) {
+    await page.setViewportSize({ width, height })
+    const cut = await strike.evaluate((element) => {
+      const range = document.createRange()
+      range.selectNodeContents(element)
+      const { right, bottom } = range.getBoundingClientRect()
+      return right > innerWidth || bottom > innerHeight
+    })
+    expect(cut, `${width} × ${height}`).toBe(false)
+  }
+})

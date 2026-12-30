@@ -192,7 +192,7 @@
   }
 
   .figure {
-    grid-template-columns: 78px minmax(0, 1fr) auto;
+    grid-template-columns: 84px minmax(0, 1fr) auto;
     justify-content: stretch;
     gap: 10px;
   }
@@ -202,7 +202,7 @@
   }
 
   .number {
-    font-size: clamp(50px, 14.5vw, 80px);
+    font-size: clamp(48px, 14vw, 80px);
   }
 
   .buttons button {
