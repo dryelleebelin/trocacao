@@ -1,6 +1,6 @@
 # Progresso
 
-**Agora:** etapa 9, publicação.
+**Agora:** etapa 9, publicação. Esperando o repositório no GitHub e o projeto na Vercel.
 
 Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual com `referencia/`; commits feitos; branch unida à `main` com `--no-ff`; este arquivo atualizado.
 
@@ -81,7 +81,7 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 
 ### 9. Publicação
 
-- [ ] `docs: escreve README com decisões e limites`, com vídeo curto ou GIF
+- [x] `docs: escreve README com decisões e limites`, com vídeo curto ou GIF
 - [ ] Deploy na Vercel e teste no endereço público
 - [ ] `chore: prepara versão 1.0.0` e marca `v1.0.0`
 - [ ] Relatório final e roteiro de 5 minutos para o celular
@@ -100,48 +100,48 @@ A prova de cada um entra ao lado quando existir.
 
 **Funcionalidade**
 
-- [ ] Montar, tocar, arrumar, completar, desfazer, guardar, compartilhar e treinar no endereço público
-- [ ] Valores da seção 4 exatos
-- [ ] Som sem atraso acumulado em 2 minutos, até 5 ms, com registro por navegador
-- [ ] Treino completo termina no tempo certo, mesmo com pausas
-- [ ] Tudo funciona em modo avião depois da primeira visita
-- [ ] Sem áudio, armazenamento ou Wake Lock, o resto funciona
+- [ ] Montar, tocar, arrumar, completar, desfazer, guardar, compartilhar e treinar no endereço público. **Falta:** publicar. No build local, os testes de navegador passam
+- [x] Valores da seção 4 exatos. **Prova:** `npm test`, em `src/domain/combo/`
+- [x] Som sem atraso acumulado em 2 minutos, até 5 ms, com registro por navegador. **Prova:** `npm run test:audio`, refeito em 30/12/2026 com o código final: 0 de 320 tempos perdidos, até 0,02 ms. Safari sem medição
+- [x] Treino completo termina no tempo certo, mesmo com pausas. **Prova:** round real de 1 minuto com pausa de 5 s, 5 ms de desvio; `e2e/train.spec.ts`
+- [ ] Tudo funciona em modo avião depois da primeira visita. **Falta:** conferir no celular. `e2e/offline.spec.ts` passa nos três navegadores, com o servidor derrubado
+- [x] Sem áudio, armazenamento ou Wake Lock, o resto funciona. **Prova:** `e2e/compose.spec.ts`, `library.spec.ts` e `wake-lock.spec.ts`
 
 **Desempenho**
 
-- [ ] Lighthouse no celular: desempenho 95+, acessibilidade 100, boas práticas 95+, SEO 95+
-- [ ] Animação a 60 quadros por segundo
-- [ ] JavaScript inicial de até 120 KB comprimido
+- [ ] Lighthouse no celular: desempenho 95+, acessibilidade 100, boas práticas 95+, SEO 95+. **Falta:** medir no endereço público. Local: 97, 100, 100 e 100
+- [x] Animação a 60 quadros por segundo. **Prova:** 60 em 1280 e 1920 px e com o processador 6 vezes mais lento
+- [x] JavaScript inicial de até 120 KB comprimido. **Prova:** 90 KB com gzip, no `npm run build`
 
 **Qualidade visual**
 
-- [ ] Fidelidade à referência em 1280 e 390 px
-- [ ] Todos os estados com desenho próprio
-- [ ] Ícone, título, descrição e imagem de compartilhamento próprios
+- [x] Fidelidade à referência em 1280 e 390 px. **Prova:** comparação lado a lado, com as diferenças explicadas abaixo
+- [x] Todos os estados com desenho próprio. **Prova:** `e2e/states.spec.ts` e `library.spec.ts`
+- [ ] Ícone, título, descrição e imagem de compartilhamento próprios. **Falta:** conferir a imagem no endereço público, que ela precisa citar
 
 **Responsividade**
 
-- [ ] Sem rolagem horizontal nem texto cortado nas sete larguras e com zoom de 200%
+- [x] Sem rolagem horizontal nem texto cortado nas sete larguras e com zoom de 200%. **Prova:** `expectNoHorizontalScroll` em todas as telas e `e2e/states.spec.ts`
 
 **Acessibilidade**
 
-- [ ] Tudo pelo teclado, com foco visível e ordem lógica
-- [ ] Zero violação do axe
-- [ ] Contraste de 4,5:1 e 3:1, e nada só pela cor
-- [ ] Mudanças anunciadas e movimento reduzido respeitado
+- [x] Tudo pelo teclado, com foco visível e ordem lógica. **Prova:** `e2e/keyboard.spec.ts` e `compose.spec.ts`, em Chromium e Firefox
+- [x] Zero violação do axe. **Prova:** todas as telas e estados principais, nos três navegadores
+- [x] Contraste de 4,5:1 e 3:1, e nada só pela cor. **Prova:** medido pixel a pixel em `e2e/contrast.spec.ts`
+- [x] Mudanças anunciadas e movimento reduzido respeitado. **Prova:** `e2e/compose.spec.ts`
 
 **Código e testes**
 
-- [ ] TypeScript estrito, sem código morto e sem aviso no console
-- [ ] Regras com 90% de linhas cobertas ou mais
-- [ ] Playwright em Chromium, Firefox e WebKit, computador e celular
-- [ ] GitHub Actions verde
+- [x] TypeScript estrito, sem código morto e sem aviso no console. **Prova:** `tsc -b`, `knip` e o console conferido em todo teste de navegador
+- [x] Regras com 90% de linhas cobertas ou mais. **Prova:** `npm run test:coverage`
+- [x] Playwright em Chromium, Firefox e WebKit, computador e celular. **Prova:** 270 passam em 30/12/2026, e 18 são pulados com o motivo escrito
+- [ ] GitHub Actions verde. **Falta:** enviar ao GitHub
 
 **Entrega**
 
-- [ ] No ar na Vercel, testado no endereço público
-- [ ] README completo
-- [ ] Nenhum segredo no histórico do Git
+- [ ] No ar na Vercel, testado no endereço público. **Falta:** publicar
+- [ ] README completo. **Falta:** o link do endereço público
+- [x] Nenhum segredo no histórico do Git. **Prova:** busca por chaves, senhas e arquivos `.env` em todos os commits
 
 ## O que o protótipo faz (medido em 29/12/2026)
 
