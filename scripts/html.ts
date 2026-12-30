@@ -36,7 +36,6 @@ export const html = (): Plugin => ({
               meta("property", "og:image:width", "1200"),
               meta("property", "og:image:height", "630"),
               meta("property", "og:image:alt", brand.imageAlt),
-              { tag: "link", attrs: { rel: "canonical", href: `${url}/` } },
             ]
           : []),
       ].map((tag) => ({ ...tag, injectTo: "head" as const }))

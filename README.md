@@ -2,6 +2,8 @@
 
 Uma bateria eletrônica em que os instrumentos são as oito armas do Muay Thai. Você monta um combo de oito tempos, ouve o ritmo, vê um lutador executar e descobre onde o corpo trava. O aplicativo também corrige o combo e serve de cronômetro para treinar.
 
+**No ar:** https://trocacao-ecru.vercel.app
+
 ![O combo inicial trava no tempo 5; o app arruma, completa e toca](docs/visual/demonstracao.gif)
 
 ## O problema
@@ -15,7 +17,7 @@ O Trocação mostra isso na hora em que você monta a sequência, e troca o golp
 - **Compor:** grade de 8 armas por 8 tempos, com som, lutador animado, correção do fluxo, sugestão para as pausas, desfazer e refazer. Vale para a base ortodoxa e para a canhota.
 - **Treinar:** de 1 a 12 rounds, com sino, aviso dos últimos 10 segundos, o tempo em letras enormes e a tela acesa.
 - **Guardar:** os combos ficam no aparelho, com nome, busca, duplicar e apagar com desfazer.
-- **Compartilhar:** o combo inteiro vai no endereço, como em `/?c=112726018o096`.
+- **Compartilhar:** o combo inteiro vai no endereço, como em [`/?c=112726018o096`](https://trocacao-ecru.vercel.app/?c=112726018o096).
 - **Sem internet:** depois da primeira visita, tudo funciona em modo avião e dá para instalar no celular.
 
 | Treinar                                        | No celular                                    |
@@ -99,6 +101,12 @@ npm run test:coverage            # regras, com mínimo de 90% em src/domain
 npx playwright install           # uma vez
 npm run build && npm run e2e     # Chromium, Firefox e WebKit
 npm run test:audio               # precisão do ritmo
+```
+
+Para testar o site publicado, sem build nem servidor local:
+
+```bash
+E2E_URL=https://trocacao-ecru.vercel.app npx playwright test
 ```
 
 As regras têm testes de exemplo e de propriedade, com `fast-check`: arrumar nunca deixa trava, nunca muda a quantidade de golpes e, aplicado duas vezes, dá o mesmo resultado. Os testes de navegador rodam contra o build, com os mesmos cabeçalhos de segurança da publicação, e derrubam o servidor de verdade para provar o uso sem internet.
