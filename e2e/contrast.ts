@@ -98,3 +98,155 @@ async function measure(page: Page): Promise<Measure[]> {
     { image, texts },
   )
 }
+
+type Point = readonly [number, number]
+
+/** Compara pontos de uma captura: o que desenha o controle contra o que está ao lado dele. */
+async function measurePoints(
+  page: Page,
+  pairs: readonly { name: string; front: Point; back: Point }[],
+): Promise<{ name: string; ratio: number }[]> {
+  const image = (await page.screenshot()).toString("base64")
+  return page.evaluate(
+    async ({ image, pairs }) => {
+      const bytes = Uint8Array.from(atob(image), (character) => character.charCodeAt(0))
+      const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }))
+      const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext("2d", {
+        willReadFrequently: true,
+      })
+      if (!context) throw new Error("sem canvas")
+      context.drawImage(bitmap, 0, 0)
+      const luminanceAt = ([x, y]: readonly [number, number]) => {
+        const [red = 0, green = 0, blue = 0] = [...context.getImageData(x, y, 1, 1).data]
+          .slice(0, 3)
+          .map((value) =>
+            value <= 10.31 ? value / 3294.6 : ((value / 255 + 0.055) / 1.055) ** 2.4,
+          )
+        return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+      }
+      return pairs.map(({ name, front, back }) => {
+        const [a, b] = [luminanceAt(front), luminanceAt(back)]
+        const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+        return { name, ratio: Math.round(ratio * 100) / 100 }
+      })
+    },
+    { image, pairs },
+  )
+}
+
+/** Casas, golpes, sinal de trava, régua, chaves e botões de contorno: 3:1 com o que os cerca. */
+export async function expectControlContrast(page: Page): Promise<void> {
+  const pairs = await page.evaluate(() => {
+    const found: { name: string; front: [number, number]; back: [number, number] }[] = []
+    const visible = (selector: string) =>
+      [...document.querySelectorAll<HTMLElement>(selector)].filter((element) => {
+        const { left, top, right, bottom, width } = element.getBoundingClientRect()
+        const inside = left >= 3 && top >= 3 && right <= innerWidth - 3 && bottom <= innerHeight - 3
+        if (!inside || width < 4) return false
+        const hit = document.elementFromPoint((left + right) / 2, (top + bottom) / 2)
+        return hit !== null && (element.contains(hit) || hit.contains(element))
+      })
+    const nameOf = (element: HTMLElement) =>
+      element.getAttribute("aria-label") ?? (element.textContent.trim() || element.tagName)
+
+    // Contorno: o primeiro pixel de dentro contra o vizinho de fora, no meio do lado esquerdo.
+    const outlined =
+      "[role=grid] button, main button:not(:disabled), input[type=text], input[type=search], [role=switch], label:has(input[type=radio])"
+    for (const element of visible(outlined)) {
+      const { backgroundColor, boxShadow } = getComputedStyle(element)
+      // Botão só de texto não tem contorno: vale o contraste do texto.
+      if (backgroundColor === "rgba(0, 0, 0, 0)" && boxShadow === "none") continue
+      const { left, top, height } = element.getBoundingClientRect()
+      const y = Math.round(top + height / 2)
+      // A casa com trava tem um contorno escuro por dentro: quem a separa da grade é o golpe.
+      const inset = nameOf(element).endsWith("trava") ? 7 : 0
+      found.push({
+        name: nameOf(element),
+        front: [Math.round(left) + inset, y],
+        back: [Math.round(left) - 2, y],
+      })
+    }
+    // Trava: o xis e o contorno escuro contra o preenchimento do golpe.
+    for (const element of visible('[role=grid] button[aria-label$="trava"]')) {
+      const { left, top, width, height } = element.getBoundingClientRect()
+      const y = Math.round(top + height / 2)
+      const fill: [number, number] = [Math.round(left) + 7, y]
+      found.push(
+        { name: "sinal de trava", front: [Math.round(left + width / 2), y], back: fill },
+        { name: "contorno de trava", front: [Math.round(left) + 2, y], back: fill },
+      )
+    }
+    // Régua: o trilho, perto da ponta, e o botão contra o que está acima deles.
+    for (const element of visible("input[type=range]")) {
+      const { left, top, width, height } = element.getBoundingClientRect()
+      const input = element as HTMLInputElement
+      const share = (+input.value - +input.min) / (+input.max - +input.min)
+      const y = Math.round(top + height / 2)
+      const thumb = Math.round(left + 13 + (width - 26) * share)
+      const end = Math.round(share > 0.5 ? left + 4 : left + width - 4)
+      found.push(
+        { name: "trilho da régua", front: [end, y], back: [end, y - 8] },
+        { name: "botão da régua", front: [thumb, y], back: [thumb, y - 18] },
+      )
+    }
+    return found
+  })
+  expect(pairs.length).toBeGreaterThan(0)
+  const measures = await measurePoints(page, pairs)
+  expect(measures.filter(({ ratio }) => ratio < 3)).toEqual([])
+}
+
+/**
+ * Passa pelos controles com Tab e confere o contorno do foco contra o fundo, nos quatro lados. Um
+ * lado pode encostar em outro controle claro, como a ponta da régua; os outros três, não.
+ */
+export async function expectFocusContrast(page: Page, stops: number): Promise<void> {
+  const seen = new Set<string>()
+  for (let stop = 0; stop < stops; stop++) {
+    await page.keyboard.press("Tab")
+    const ring = await page.evaluate(() => {
+      const element = document.activeElement
+      if (!element || element === document.body) return null
+      const { outlineOffset, outlineWidth } = getComputedStyle(element)
+      const { left, top, right, bottom } = element.getBoundingClientRect()
+      const width = parseFloat(outlineWidth)
+      const line = parseFloat(outlineOffset) + width / 2
+      const [x, y] = [Math.round((left + right) / 2), Math.round((top + bottom) / 2)]
+      const sides = (
+        [
+          [x, top, 0, -1],
+          [x, bottom, 0, 1],
+          [left, y, -1, 0],
+          [right, y, 1, 0],
+        ] as const
+      ).map(([startX, startY, stepX, stepY]) => {
+        const at = (distance: number): [number, number] => [
+          Math.floor(startX + stepX * distance),
+          Math.floor(startY + stepY * distance),
+        ]
+        return { front: at(line), back: at(line + width / 2 + 2) }
+      })
+      return {
+        name: element.getAttribute("aria-label") ?? element.textContent.trim(),
+        width,
+        sides,
+      }
+    })
+    if (!ring || seen.has(ring.name)) continue
+    const { width, height } = page.viewportSize() ?? { width: 0, height: 0 }
+    const visible = ring.sides.filter(
+      ({ back: [x, y] }) => x >= 0 && y >= 0 && x < width && y < height,
+    )
+    if (visible.length < 4 || ring.width === 0) continue
+    seen.add(ring.name)
+    const measures = await measurePoints(
+      page,
+      visible.map((side) => ({ name: ring.name, ...side })),
+    )
+    const clear = measures.filter(({ ratio }) => ratio >= 3)
+    expect
+      .soft(clear.length, `foco em ${ring.name}: ${JSON.stringify(measures)}`)
+      .toBeGreaterThanOrEqual(3)
+  }
+  expect(seen.size).toBeGreaterThan(1)
+}

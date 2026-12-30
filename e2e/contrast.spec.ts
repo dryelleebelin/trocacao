@@ -1,4 +1,4 @@
-import { expectTextContrast } from "./contrast.ts"
+import { expectControlContrast, expectFocusContrast, expectTextContrast } from "./contrast.ts"
 import { test } from "./helpers.ts"
 
 test.beforeEach(({ browserName }) => {
@@ -25,3 +25,20 @@ test("todo texto da página não encontrada", async ({ page }) => {
   await page.goto("/nao-existe")
   await expectTextContrast(page)
 })
+
+for (const [width, height] of [
+  [390, 1100],
+  [1280, 900],
+] as const) {
+  test(`casas, controles e foco têm 3:1 em ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height })
+    for (const path of ["/", "/treinar", "/combos"]) {
+      await page.goto(path)
+      await page.evaluate(async () => {
+        await document.fonts.ready
+      })
+      await expectControlContrast(page)
+      await expectFocusContrast(page, path === "/" ? 20 : 12)
+    }
+  })
+}
