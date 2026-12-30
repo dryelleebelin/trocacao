@@ -1,4 +1,6 @@
+/* Em tela mais alta que a da referência, a grade cresce junto. */
 .panel {
+  --pad-height: clamp(34px, 34px + (100dvh - 900px) * 0.05, 64px);
   background: var(--wine);
   padding: 12px 32px 24px;
 }
@@ -39,7 +41,7 @@
   position: relative;
   display: block;
   width: 100%;
-  height: 34px;
+  height: var(--pad-height);
   padding: 0;
   border-radius: 3px;
   background: var(--pad-dim);
@@ -69,39 +71,18 @@
   background: var(--gold);
 }
 
+/* A casa arredonda do lado do corpo que bate, para o lado não depender só da cor. */
+.hit[data-side="left"] {
+  border-radius: 17px 3px 3px 17px;
+}
+
 .hit[data-side="right"] {
+  border-radius: 3px 17px 17px 3px;
   background: var(--cream);
-}
-
-/* A barra fica do lado do corpo que bate, para o lado não depender só da cor. */
-.hit::before {
-  content: "";
-  position: absolute;
-  top: 7px;
-  bottom: 7px;
-  left: 7px;
-  width: 5px;
-  border-radius: 2px;
-  background: var(--on-gold);
-}
-
-.hit[data-side="right"]::before {
-  right: 7px;
-  left: auto;
 }
 
 .blocked {
   box-shadow: inset 0 0 0 5px var(--ink);
-}
-
-.blocked::before {
-  top: 9px;
-  bottom: 9px;
-  left: 9px;
-}
-
-.blocked[data-side="right"]::before {
-  right: 9px;
 }
 
 /* Dois traços que se cruzam no meio: a trava também tem um sinal, além do contorno. */
@@ -134,8 +115,16 @@
   outline-offset: 1px;
 }
 
+/* No tablet a tela é larga, mas quem toca é o dedo. */
+@media (pointer: coarse) {
+  .panel {
+    --pad-height: 44px;
+  }
+}
+
 @media (max-width: 820px) {
   .panel {
+    --pad-height: 44px;
     padding: 10px 10px 20px;
   }
 
@@ -153,47 +142,8 @@
     font-stretch: 80%;
   }
 
-  .pad {
-    height: 44px;
-  }
-
-  .hit::before {
-    left: 5px;
-    width: 4px;
-  }
-
-  .hit[data-side="right"]::before {
-    right: 5px;
-  }
-
-  .blocked::before {
-    left: 7px;
-  }
-
-  .blocked[data-side="right"]::before {
-    right: 7px;
-  }
-
   .blocked::after {
     width: 11px;
     height: 11px;
-  }
-}
-
-/* Na casa estreita, o sinal da trava se afasta da barra do lado. */
-@media (max-width: 480px) {
-  .blocked::before,
-  .blocked[data-side="right"]::before {
-    width: 3px;
-  }
-
-  .blocked::after {
-    width: 10px;
-    height: 10px;
-    translate: 2px;
-  }
-
-  .blocked[data-side="right"]::after {
-    translate: -2px;
   }
 }
