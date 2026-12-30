@@ -213,3 +213,10 @@ Pontos em que o texto aprovado admite mais de uma leitura. Aprovados com o plano
 2. **Largura das casas no celular.** Oito colunas de 44 px mais os nomes das armas não cabem em 360 px. As casas ficam com 44 px de altura e cerca de 30 px de largura, acima do mínimo de 24 px da WCAG 2.2 AA. Todos os outros controles têm 44 px ou mais.
 3. **Cor das casas vazias.** `#a5141c` e `#8f0f16` rendem 1,43:1 e 1,18:1 sobre `#7c080e`. As cores ficam, e um contorno vermelho mais claro leva o limite da casa a pelo menos 3:1.
 4. **Erro do servidor.** Não há servidor próprio. Esse estado vira a tela de erro inesperado do aplicativo e a de falha ao carregar uma parte dele.
+
+### Decisões tomadas durante o desenvolvimento
+
+Posteriores ao plano aprovado. Ainda não foram confirmadas por quem encomendou o projeto.
+
+1. **Trocar de base (29/12/2026).** Trocar para canhota espelha o combo inteiro: chute esquerdo vira chute direito, e assim por diante. Jab e direto mantêm o nome e trocam de lado. O fluxo fica igual, e um combo bom em uma base continua bom na outra.
+2. **Janela de 100 ms (29/12/2026).** Ela vale com a página visível e respondendo bem. Quando os tiques atrasam, cresce até 400 ms; com a página oculta, é de 1,5 s. Sem isso, a medição de 2 minutos perdeu uma batida em 320.
