@@ -61,15 +61,20 @@ async function measure(busy) {
   }
 }
 
-const vite = await createVite({ server: { port: PORT, strictPort: true }, logLevel: "error" })
+const vite = await createVite({
+  // Sem vigiar arquivos: salvar o código no meio da medição recarregaria a página e a zeraria.
+  server: { port: PORT, strictPort: true, hmr: false, watch: null },
+  logLevel: "error",
+})
 await vite.listen()
-// Uma medição de cada vez, para uma não pesar na outra.
-const results = [await measure(false), await measure(true)]
+// As duas juntas, em navegadores separados: uma pesa na outra, e isso só deixa a prova mais dura.
+const results = await Promise.all([measure(false), measure(true)])
 await vite.close()
 
 for (const result of results) console.log(JSON.stringify(result))
 const failed = results.filter(
-  ({ hidden, worstHeard, smallestMargin, missed, unheard }) =>
+  ({ erro, hidden, worstHeard, smallestMargin, missed, unheard }) =>
+    erro ||
     !(
       hidden > 0.9 &&
       worstHeard <= 5 &&

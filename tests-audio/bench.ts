@@ -8,6 +8,8 @@ import { STEP_COUNT } from "../src/domain/combo/combo.ts"
 export type RhythmReport = {
   /** Fração do tempo com a aba oculta de verdade. */
   hidden: number
+  /** Maior espera, em ms, por um temporizador de 1 s da página. O Worker não passa por isso. */
+  slowestTimer: number
   /** Tempos previstos no período. */
   expected: number
   /** Tempos que não foram agendados e que não apareceram na gravação. */
@@ -103,8 +105,13 @@ async function measureRhythm(options: {
   busy: boolean
 }): Promise<RhythmReport> {
   const log: { time: number; margin: number }[] = []
+  let onTick: () => void = () => undefined
   const player = new Player({
-    startTicker,
+    startTicker: (tick) =>
+      startTicker(() => {
+        tick()
+        onTick()
+      }),
     isHidden: () => document.hidden,
     openOutput: async (volume) => {
       const output = await createAudioOutput(volume)
@@ -126,20 +133,30 @@ async function measureRhythm(options: {
 
   let hiddenSamples = 0
   let samples = 0
+  let lastSample = performance.now()
+  let slowestTimer = 0
   const watch = setInterval(() => {
+    slowestTimer = Math.max(slowestTimer, performance.now() - lastSample)
+    lastSample = performance.now()
     samples++
     if (document.hidden) hiddenSamples++
   }, 1000)
   const onsets = await recordOnsets(async () => {
     await player.start({ countIn: false })
     const release = options.busy ? keepBusy(70, 15) : () => undefined
-    // Quem encerra é o relógio do áudio: em um aparelho sobrecarregado, ele anda mais devagar.
-    while ((player.position() ?? 0) < (options.seconds * options.bpm) / 60) await sleep(50)
+    // Quem encerra é o relógio do áudio, conferido a cada tique do Worker. Um temporizador da
+    // página não serve: com a aba oculta, o navegador pode segurá-lo por até um minuto.
+    const end = (options.seconds * options.bpm) / 60 + 1.5
+    await new Promise<void>((resolve) => {
+      onTick = () => {
+        if ((player.position() ?? 0) >= end) resolve()
+      }
+    })
     release()
-    await sleep(600)
     player.stop()
   })
   clearInterval(watch)
+  slowestTimer = Math.max(slowestTimer, performance.now() - lastSample)
 
   const origin = log[0]?.time ?? 0
   const interval = 60 / options.bpm
@@ -154,6 +171,7 @@ async function measureRhythm(options: {
   const times = log.map(({ time }) => time)
   return {
     hidden: hiddenSamples / samples,
+    slowestTimer: Math.round(slowestTimer),
     expected,
     missed: absent(times),
     unheard: absent(onsets),
