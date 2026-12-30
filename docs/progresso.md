@@ -1,6 +1,6 @@
 # Progresso
 
-**Agora:** etapa 5, guardar e compartilhar.
+**Agora:** etapa 6, treinar.
 
 Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual com `referencia/`; commits feitos; branch unida à `main` com `--no-ff`; este arquivo atualizado.
 
@@ -50,10 +50,10 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 
 ### 5. Guardar e compartilhar
 
-- [ ] `feat: guarda combos no aparelho`
-- [ ] `feat: compartilha combo por link`
-- [ ] `test: valida códigos inválidos e antigos`
-- [ ] Portão
+- [x] `feat: guarda combos no aparelho`
+- [x] `feat: compartilha combo por link`
+- [x] `test: valida códigos inválidos e antigos`
+- [x] Portão
 
 ### 6. Treinar
 
