@@ -17,21 +17,26 @@ export async function expectTextContrast(page: Page, widths = WIDTHS): Promise<v
   }
 }
 
+/** A política de segurança proíbe injetar `<style>`, e com razão. A folha construída passa. */
+const setTestStyles = (page: Page, css: string) =>
+  page.evaluate((text) => {
+    const sheet = new CSSStyleSheet()
+    sheet.replaceSync(text)
+    document.adoptedStyleSheets = [sheet]
+  }, css)
+
 async function measure(page: Page): Promise<Measure[]> {
   // A troca de fonte muda a posição do texto entre a leitura e a captura.
   await page.evaluate(async () => {
     await document.fonts.ready
   })
   // O que é fixo cobriria outros textos na captura da página inteira.
-  const layout = await page.addStyleTag({ content: "main * { position: static !important }" })
-  await layout.evaluate((style) => {
-    const fixed = [...document.querySelectorAll<HTMLElement>("main *")]
-    ;(style as HTMLStyleElement).textContent = ""
-    for (const element of fixed) {
+  await page.evaluate(() => {
+    for (const element of document.querySelectorAll<HTMLElement>("main *")) {
       if (getComputedStyle(element).position === "fixed") element.dataset.unfixed = ""
     }
-    ;(style as HTMLStyleElement).textContent = "[data-unfixed] { position: static !important }"
   })
+  await setTestStyles(page, "[data-unfixed] { position: static !important }")
 
   const texts = await page.evaluate(() => {
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
@@ -55,20 +60,18 @@ async function measure(page: Page): Promise<Measure[]> {
     return found
   })
 
-  const letters = await page.addStyleTag({
-    content: "* { color: transparent !important; transition: none !important }",
-  })
+  await setTestStyles(
+    page,
+    `[data-unfixed] { position: static !important }
+     * { color: transparent !important; transition: none !important }`,
+  )
   const image = (await page.screenshot({ fullPage: true })).toString("base64")
-  await letters.evaluate((style) => {
-    ;(style as HTMLStyleElement).remove()
-  })
-  await layout.evaluate((style) => {
-    ;(style as HTMLStyleElement).remove()
-  })
+  await setTestStyles(page, "")
 
   return page.evaluate(
     async ({ image, texts }) => {
-      const blob = await (await fetch(`data:image/png;base64,${image}`)).blob()
+      const bytes = Uint8Array.from(atob(image), (character) => character.charCodeAt(0))
+      const blob = new Blob([bytes], { type: "image/png" })
       const bitmap = await createImageBitmap(blob)
       const canvas = new OffscreenCanvas(bitmap.width, bitmap.height)
       const context = canvas.getContext("2d", { willReadFrequently: true })
