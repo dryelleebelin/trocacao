@@ -16,11 +16,10 @@ function setup(bpm = 120, firstBeat = 0) {
 
 test("agenda só o que cai nos próximos 100 ms", () => {
   const { played, scheduler } = setup()
-  scheduler.tick(0)
-  expect(played).toEqual([{ beat: 0, time: 0 }])
-  scheduler.tick(0.39)
+  // Tiques no compasso normal, de 25 em 25 ms.
+  for (let now = 0; now < 0.39; now += 0.025) scheduler.tick(now)
   expect(played).toHaveLength(1)
-  scheduler.tick(0.41)
+  scheduler.tick(0.401)
   expect(played[1]).toEqual({ beat: 1, time: 0.5 })
 })
 
@@ -71,4 +70,15 @@ test("mudar o ritmo tocando não pula nem repete tempo", async () => {
       })
     }),
   )
+})
+
+test("depois de um tique atrasado, a janela cresce e a próxima parada não perde sons", () => {
+  const { played, scheduler } = setup(160)
+  scheduler.tick(0)
+  scheduler.tick(0.09)
+  scheduler.tick(0.115)
+  // Uma parada de quase 400 ms, bem em cima do tempo 1, que cai em 0,375.
+  scheduler.tick(0.5)
+  expect(scheduler.missed).toBe(0)
+  expect(played.map(({ beat }) => beat)).toContain(1)
 })
