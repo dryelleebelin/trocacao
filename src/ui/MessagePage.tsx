@@ -17,6 +17,6 @@ export const MessagePage = ({ header, heading, title, children, action }: Messag
       {title}
     </h1>
     <p>{children}</p>
-    {action}
+    <div className={styles.actions}>{action}</div>
   </div>
 )
