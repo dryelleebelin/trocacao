@@ -135,7 +135,7 @@ A prova de cada um entra ao lado quando existir.
 - [x] TypeScript estrito, sem código morto e sem aviso no console. **Prova:** `tsc -b`, `knip` e o console conferido em todo teste de navegador
 - [x] Regras com 90% de linhas cobertas ou mais. **Prova:** `npm run test:coverage`
 - [x] Playwright em Chromium, Firefox e WebKit, computador e celular. **Prova:** 308 passam em 30/12/2026, e 28 são pulados com o motivo escrito
-- [ ] GitHub Actions verde. **Falta:** enviar ao GitHub
+- [x] GitHub Actions verde. **Prova:** 8 trabalhos verdes em 30/12/2026, em https://github.com/dryelleebelin/trocacao/actions/runs/52765465935
 
 **Entrega**
 
