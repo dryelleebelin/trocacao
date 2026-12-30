@@ -25,7 +25,7 @@ type Session = {
 
 type Pending = { readonly beat: number; readonly time: number; readonly cancel: () => void }
 
-export const COUNT_IN_BEATS = 4
+const COUNT_IN_BEATS = 4
 
 /** Folga para o primeiro som não nascer atrasado, mesmo com a página ocupada. */
 const START_DELAY_SECONDS = 0.1
