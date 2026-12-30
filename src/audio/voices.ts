@@ -57,8 +57,8 @@ export const VOICES: Record<Strike, Voice> = {
   kick: {
     tones: [{ wave: "sine", drop: 0.42, fall: 0.12, decay: 0.3, gain: 0.6 }],
     slaps: [
-      { filter: "bandpass", frequency: 950, q: 0.6, decay: 0.1, gain: 0.62 },
-      { filter: "highpass", frequency: 2600, q: 0.7, decay: 0.018, gain: 0.3 },
+      { filter: "bandpass", frequency: 700, q: 0.6, decay: 0.1, gain: 0.66 },
+      { filter: "highpass", frequency: 2600, q: 0.7, decay: 0.018, gain: 0.2 },
     ],
   },
 }

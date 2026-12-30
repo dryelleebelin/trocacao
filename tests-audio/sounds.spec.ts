@@ -25,7 +25,8 @@ test("as oito armas soam diferentes, sem estourar e do lado certo", async ({ pag
 
   // Osso é o mais brilhante e curto; joelho é o mais abafado; canela é a mais longa.
   expect(sounds.elbowL.brightness).toBeGreaterThan(sounds.jab.brightness)
-  expect(sounds.jab.brightness).toBeGreaterThan(sounds.kickL.brightness)
+  // Com folga: 15% de diferença é o que separa dois timbres de um acaso.
+  expect(sounds.jab.brightness).toBeGreaterThan(sounds.kickL.brightness * 1.15)
   expect(sounds.kickL.brightness).toBeGreaterThan(sounds.kneeL.brightness)
   expect(sounds.elbowL.length).toBeLessThan(sounds.jab.length)
   expect(sounds.kickL.length).toBeGreaterThan(sounds.jab.length)

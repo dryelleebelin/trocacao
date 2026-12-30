@@ -18,12 +18,22 @@ const NOISE_SECONDS = 0.25
 
 const noiseByContext = new WeakMap<BaseAudioContext, AudioBuffer>()
 
+/** Ruído com semente fixa: com um sorteio por visita, o mesmo golpe mudaria de timbre. */
+function seededNoise(): () => number {
+  let seed = 8
+  return () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0
+    return (seed / 2 ** 32) * 2 - 1
+  }
+}
+
 function noiseOf(context: BaseAudioContext): AudioBuffer {
   const cached = noiseByContext.get(context)
   if (cached) return cached
   const buffer = context.createBuffer(1, context.sampleRate * NOISE_SECONDS, context.sampleRate)
   const samples = buffer.getChannelData(0)
-  for (let index = 0; index < samples.length; index++) samples[index] = Math.random() * 2 - 1
+  const next = seededNoise()
+  for (let index = 0; index < samples.length; index++) samples[index] = next()
   noiseByContext.set(context, buffer)
   return buffer
 }
