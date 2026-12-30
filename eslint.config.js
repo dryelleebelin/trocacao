@@ -31,7 +31,7 @@ export default defineConfig([
   },
   {
     files: ["src/domain/**/*.ts"],
-    ignores: ["**/*.test.ts"],
+    ignores: ["**/*.test.ts", "**/*.test-util.ts"],
     rules: {
       "no-restricted-imports": [
         "error",

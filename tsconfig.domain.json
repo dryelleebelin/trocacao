@@ -1,0 +1,11 @@
+{
+  // O domínio compila sem os tipos do navegador e do Node: usar `window` aqui não passa.
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.domain.tsbuildinfo",
+    "lib": ["ES2023"],
+    "types": []
+  },
+  "include": ["src/domain"],
+  "exclude": ["src/domain/**/*.test.ts", "src/domain/**/*.test-util.ts"]
+}

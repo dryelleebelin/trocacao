@@ -1,6 +1,6 @@
 # Progresso
 
-**Agora:** etapa 2, regras do combo.
+**Agora:** etapa 3, áudio.
 
 Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual com `referencia/`; commits feitos; branch unida à `main` com `--no-ff`; este arquivo atualizado.
 
@@ -24,11 +24,11 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 
 ### 2. Regras do combo
 
-- [ ] `feat: identifica travas no fluxo do combo`
-- [ ] `feat: arruma golpes do mesmo lado`
-- [ ] `feat: completa pausas do combo`
-- [ ] `test: verifica propriedades do fluxo`
-- [ ] Portão
+- [x] `feat: identifica travas no fluxo do combo`
+- [x] `feat: arruma golpes do mesmo lado`
+- [x] `feat: completa pausas do combo`
+- [x] `test: verifica propriedades do fluxo`
+- [x] Portão
 
 ### 3. Áudio
 
