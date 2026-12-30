@@ -106,9 +106,14 @@ async function measurePoints(
   page: Page,
   pairs: readonly { name: string; front: Point; back: Point }[],
 ): Promise<{ name: string; ratio: number }[]> {
-  const image = (await page.screenshot()).toString("base64")
+  // Só o retângulo que contém os pontos: capturar a tela inteira a cada foco é lento.
+  const xs = pairs.flatMap(({ front, back }) => [front[0], back[0]])
+  const ys = pairs.flatMap(({ front, back }) => [front[1], back[1]])
+  const [x, y] = [Math.min(...xs), Math.min(...ys)]
+  const clip = { x, y, width: Math.max(...xs) - x + 1, height: Math.max(...ys) - y + 1 }
+  const image = (await page.screenshot({ clip })).toString("base64")
   return page.evaluate(
-    async ({ image, pairs }) => {
+    async ({ image, pairs, clip }) => {
       const bytes = Uint8Array.from(atob(image), (character) => character.charCodeAt(0))
       const bitmap = await createImageBitmap(new Blob([bytes], { type: "image/png" }))
       const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext("2d", {
@@ -117,7 +122,9 @@ async function measurePoints(
       if (!context) throw new Error("sem canvas")
       context.drawImage(bitmap, 0, 0)
       const luminanceAt = ([x, y]: readonly [number, number]) => {
-        const [red = 0, green = 0, blue = 0] = [...context.getImageData(x, y, 1, 1).data]
+        const [red = 0, green = 0, blue = 0] = [
+          ...context.getImageData(x - clip.x, y - clip.y, 1, 1).data,
+        ]
           .slice(0, 3)
           .map((value) =>
             value <= 10.31 ? value / 3294.6 : ((value / 255 + 0.055) / 1.055) ** 2.4,
@@ -130,7 +137,7 @@ async function measurePoints(
         return { name, ratio: Math.round(ratio * 100) / 100 }
       })
     },
-    { image, pairs },
+    { image, pairs, clip },
   )
 }
 
