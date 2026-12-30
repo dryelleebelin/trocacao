@@ -7,5 +7,5 @@
     "types": []
   },
   "include": ["src/domain"],
-  "exclude": ["src/domain/**/*.test.ts"]
+  "exclude": ["src/domain/**/*.test.ts", "src/domain/**/*.test-util.ts"]
 }
