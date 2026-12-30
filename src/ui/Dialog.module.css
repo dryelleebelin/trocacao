@@ -1,0 +1,27 @@
+.dialog {
+  width: min(480px, 100vw - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--wine);
+  color: var(--cream);
+  box-shadow: 0 0 0 2px var(--cream);
+}
+
+.dialog::backdrop {
+  background: #1b0203b3;
+}
+
+.content {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+}
+
+.content h2 {
+  font-size: 24px;
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}

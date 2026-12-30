@@ -28,6 +28,8 @@
   --shade: #4b050838;
   /* O menor véu que leva o texto sobre a faixa clara do cetim a 4,5:1. */
   --veil: #4b05081c;
+  /* Barra fixa de baixo, só no celular. */
+  --bar-height: 0px;
 
   color-scheme: dark;
 }
@@ -171,8 +173,12 @@ input[type="range"]::-moz-range-thumb {
 
 @media (max-width: 820px) {
   /* Espaço para o botão fixo não cobrir o fim da página. */
+  :root {
+    --bar-height: 68px;
+  }
+
   main {
-    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--bar-height) + env(safe-area-inset-bottom));
   }
 
   body {

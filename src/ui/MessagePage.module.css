@@ -1,0 +1,42 @@
+.page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 22px 32px 40px;
+  /* O título é tão largo que chega à faixa clara do cetim. */
+  background: linear-gradient(90deg, transparent 42%, var(--veil) 60%);
+}
+
+.page h1 {
+  max-width: 12ch;
+  margin-top: 6vh;
+  font-size: clamp(40px, 8vw, 104px);
+  font-weight: 900;
+  font-stretch: 150%;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.page h1:focus-visible {
+  outline: none;
+}
+
+.page p {
+  max-width: 44ch;
+}
+
+@media (max-width: 820px) {
+  .page {
+    padding: 18px 16px 24px;
+    /* O véu do celular começa abaixo do lutador. Aqui o texto já começa no alto. */
+    background: linear-gradient(var(--veil) 180px, transparent 260px);
+  }
+}
+
+@media (max-width: 480px) {
+  .page h1 {
+    font-stretch: 110%;
+  }
+}

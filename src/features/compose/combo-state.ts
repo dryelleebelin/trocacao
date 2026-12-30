@@ -9,37 +9,46 @@ export type ComboAction =
   | { readonly type: "toggle"; readonly index: number; readonly weapon: Weapon }
   | { readonly type: "bpm"; readonly bpm: number; readonly gesture?: string | undefined }
   | { readonly type: "stance"; readonly stance: Stance }
-  | { readonly type: "load"; readonly combo: Combo }
+  | { readonly type: "load"; readonly combo: Combo; readonly savedId?: string }
+  | { readonly type: "saved"; readonly savedId: string }
   | { readonly type: "fix" | "complete" | "clear" | "undo" | "redo" }
+
+/**
+ * O vínculo com o combo guardado anda junto no histórico. Se ficasse à parte, desfazer depois de
+ * abrir outro combo faria "Atualizar" gravar por cima do errado.
+ */
+export type Draft = { readonly combo: Combo; readonly savedId: string | null }
 
 export type Move = { readonly index: number; readonly from: Weapon; readonly to: Weapon }
 
 export type ComboState = {
-  readonly history: History<Combo>
+  readonly history: History<Draft>
   /** Pausas que "Completar" não pôde preencher, para a interface explicar. */
   readonly keptRests: readonly number[]
   /** Golpes que a última ação trocou por conta própria. */
   readonly moves: readonly Move[]
 }
 
-export const initialComboState = (combo: Combo): ComboState => ({
-  history: createHistory(combo),
+export const initialComboState = (combo: Combo, savedId: string | null = null): ComboState => ({
+  history: createHistory({ combo, savedId }),
   keptRests: [],
   moves: [],
 })
 
 export function comboReducer(state: ComboState, action: ComboAction): ComboState {
   const { history } = state
-  const combo = history.present
+  const { combo, savedId } = history.present
+  const edit = (next: Combo, gesture?: string): History<Draft> =>
+    next === combo ? history : push(history, { combo: next, savedId }, gesture)
   const change = (next: Combo, gesture?: string): ComboState => ({
-    history: push(history, next, gesture),
+    history: edit(next, gesture),
     keptRests: [],
     moves: [],
   })
-  const changeShowingMoves = (next: History<Combo>): ComboState => ({
+  const changeShowingMoves = (next: History<Draft>): ComboState => ({
     history: next,
     keptRests: [],
-    moves: movesBetween(combo, next.present),
+    moves: movesBetween(combo, next.present.combo),
   })
 
   switch (action.type) {
@@ -55,13 +64,23 @@ export function comboReducer(state: ComboState, action: ComboAction): ComboState
       return bpm === combo.bpm ? state : change({ ...combo, bpm }, action.gesture)
     }
     case "stance":
-      return changeShowingMoves(push(history, switchStance(combo, action.stance)))
+      return changeShowingMoves(edit(switchStance(combo, action.stance)))
     case "load":
-      return change(action.combo)
+      return {
+        history: push(history, { combo: action.combo, savedId: action.savedId ?? null }),
+        keptRests: [],
+        moves: [],
+      }
+    case "saved":
+      return {
+        ...state,
+        history: { ...history, present: { combo, savedId: action.savedId } },
+        moves: [],
+      }
     case "clear":
       return change({ ...combo, steps: emptyCombo().steps })
     case "fix":
-      return changeShowingMoves(push(history, fixFlow(combo)))
+      return changeShowingMoves(edit(fixFlow(combo)))
     case "complete": {
       const { combo: completed, keptRests } = completeCombo(combo)
       const unchanged = keptRests.length === combo.steps.filter((step) => step === null).length

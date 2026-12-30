@@ -5,14 +5,6 @@
   padding: 22px 32px 14px;
 }
 
-.brand {
-  font-size: 24px;
-  font-weight: 900;
-  font-stretch: 150%;
-  line-height: 1.45;
-  letter-spacing: -0.04em;
-}
-
 .answer h1 {
   min-height: 2.04em;
   margin: 18px 0 12px;
@@ -21,6 +13,10 @@
   font-stretch: 125%;
   line-height: 1.02;
   letter-spacing: -0.035em;
+}
+
+.answer h1:focus-visible {
+  outline: none;
 }
 
 .detail {
@@ -85,11 +81,10 @@
   .play {
     position: fixed;
     z-index: 5;
-    right: 12px;
-    bottom: calc(10px + env(safe-area-inset-bottom));
-    left: 12px;
-    min-height: 56px;
-    box-shadow: 0 0 0 4px var(--wine);
+    right: 8px;
+    bottom: calc(6px + env(safe-area-inset-bottom));
+    width: calc(48% - 16px);
+    min-height: calc(var(--bar-height) - 12px);
   }
 }
 

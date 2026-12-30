@@ -72,8 +72,22 @@
   width: 150px;
 }
 
-.disclaimer {
+/* Abre uma linha nova: o combo pronto de um lado, a ressalva do outro. */
+.keep {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mixer::before {
+  content: "";
+  order: 1;
   flex-basis: 100%;
+}
+
+.keep,
+.disclaimer {
+  order: 2;
 }
 
 @media (max-width: 820px) {
@@ -84,6 +98,16 @@
 
   .volume {
     flex: 1 1 100%;
+  }
+
+  /* Com o combo na mão, guardar e compartilhar vêm antes dos ajustes. */
+  .keep {
+    order: -1;
+    flex-basis: 100%;
+  }
+
+  .mixer::before {
+    display: none;
   }
 
   .volume input {

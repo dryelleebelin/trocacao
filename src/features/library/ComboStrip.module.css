@@ -1,0 +1,30 @@
+.strip {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 3px;
+  width: 168px;
+  height: 40px;
+}
+
+.strip span {
+  position: relative;
+  border-radius: 2px;
+  background: var(--pad-dim);
+}
+
+.strip span::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 50%;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+.strip span[data-side="right"]::before {
+  inset: 50% 0 0;
+  background: var(--cream);
+}
+
+.strip span[data-side="rest"]::before {
+  display: none;
+}
