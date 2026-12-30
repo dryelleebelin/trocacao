@@ -1,11 +1,27 @@
+import { copyFileSync, readFileSync } from "node:fs"
 import react from "@vitejs/plugin-react"
 import { VitePWA } from "vite-plugin-pwa"
 import { defineConfig } from "vitest/config"
+import { html } from "./scripts/html.ts"
 import { brand } from "./src/config/brand.ts"
 
+type HostingConfig = {
+  headers: { source: string; headers: { key: string; value: string }[] }[]
+}
+
+/** Os cabeçalhos de segurança da Vercel valem também na prévia: os testes rodam com eles. */
+const { headers } = JSON.parse(readFileSync("vercel.json", "utf8")) as HostingConfig
+const securityHeaders = Object.fromEntries(
+  headers
+    .filter(({ source }) => source === "/(.*)")
+    .flatMap(({ headers: list }) => list.map(({ key, value }) => [key, value])),
+)
+
 export default defineConfig({
+  preview: { headers: securityHeaders },
   plugins: [
     react(),
+    html(),
     VitePWA({
       // A versão nova espera a pessoa aceitar. O registro fica em src/app/updates.ts.
       registerType: "prompt",
@@ -47,6 +63,14 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
       },
     }),
+    {
+      // Endereço que não existe responde 404 de verdade, com a mesma página do aplicativo.
+      name: "trocacao:404",
+      apply: "build",
+      closeBundle: () => {
+        copyFileSync("dist/index.html", "dist/404.html")
+      },
+    },
   ],
   test: {
     include: ["src/**/*.test.ts"],
