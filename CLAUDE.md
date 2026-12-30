@@ -6,7 +6,13 @@ Bateria eletrônica de Muay Thai: monta combos de oito tempos, toca, mostra onde
 
 ## Comandos
 
-O projeto React nasce na etapa 1. Atualize esta seção com os comandos reais quando eles existirem.
+| Comando                                                     | Para quê                                                 |
+| ----------------------------------------------------------- | -------------------------------------------------------- |
+| `npm run dev`                                               | servidor de desenvolvimento                              |
+| `npm run typecheck`, `npm run lint`, `npm run format:check` | tipos, lint e formatação                                 |
+| `npm test`, `npm run test:coverage`                         | testes de regra, com mínimo de 90% em `src/domain/`      |
+| `npm run build && npm run e2e`                              | Playwright em Chromium, Firefox e WebKit, contra o build |
+| `npx playwright install`                                    | baixa os navegadores de teste, uma vez                   |
 
 ## Regras
 
