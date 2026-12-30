@@ -50,6 +50,21 @@ function offerUpdate(worker: ServiceWorker): void {
   })
 }
 
+/** Guardar o aplicativo inteiro disputaria a rede com a própria tela, então espera ela abrir. */
+const pageLoaded = () =>
+  new Promise<void>((resolve) => {
+    if (document.readyState === "complete") resolve()
+    else {
+      window.addEventListener(
+        "load",
+        () => {
+          resolve()
+        },
+        { once: true },
+      )
+    }
+  })
+
 /**
  * Registro próprio, no lugar do `virtual:pwa-register`. Aquele só recarrega quando a página já abriu
  * com o aplicativo guardado: na sessão da primeira visita, "Atualizar" trocaria a versão e deixaria a
@@ -57,6 +72,7 @@ function offerUpdate(worker: ServiceWorker): void {
  */
 export async function registerServiceWorker(): Promise<void> {
   if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return
+  await pageLoaded()
   let registration: ServiceWorkerRegistration
   try {
     registration = await navigator.serviceWorker.register("/sw.js")

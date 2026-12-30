@@ -13,14 +13,13 @@ const meta = (attribute: "name" | "property", key: string, content: string) => (
   attrs: { [attribute]: key, content },
 })
 
-/** Título e descrição vêm de `brand.ts`, e a fonte começa a baixar junto com o HTML. */
+/** Título e descrição vêm de `brand.ts`, para a marca morar em um lugar só. */
 export const html = (): Plugin => ({
   name: "trocacao:html",
   transformIndexHtml: {
     order: "post",
-    handler: (source, { bundle }) => {
+    handler: (source) => {
       const url = siteUrl()
-      const font = Object.keys(bundle ?? {}).find((file) => file.endsWith(".woff2"))
       const tags = [
         meta("name", "description", brand.description),
         meta("property", "og:type", "website"),
@@ -38,20 +37,6 @@ export const html = (): Plugin => ({
               meta("property", "og:image:height", "630"),
               meta("property", "og:image:alt", brand.imageAlt),
               { tag: "link", attrs: { rel: "canonical", href: `${url}/` } },
-            ]
-          : []),
-        ...(font
-          ? [
-              {
-                tag: "link",
-                attrs: {
-                  rel: "preload",
-                  as: "font",
-                  type: "font/woff2",
-                  href: `/${font}`,
-                  crossorigin: "",
-                },
-              },
             ]
           : []),
       ].map((tag) => ({ ...tag, injectTo: "head" as const }))
