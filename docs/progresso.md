@@ -1,6 +1,6 @@
 # Progresso
 
-**Agora:** etapa 9, publicação. Esperando o repositório no GitHub e o projeto na Vercel.
+**Agora:** etapa 9, publicação. O código está em https://github.com/dryelleebelin/trocacao. Falta o projeto na Vercel.
 
 Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual com `referencia/`; commits feitos; branch unida à `main` com `--no-ff`; este arquivo atualizado.
 
