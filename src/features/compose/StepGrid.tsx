@@ -155,6 +155,7 @@ function useMoveAnimation(
   useLayoutEffect(() => {
     if (prefersReducedMotion()) return
     for (const { index, from, to } of moves) {
+      if (!from) continue
       const origin = cellAt(gridRef.current, WEAPONS.indexOf(from), index)
       const target = cellAt(gridRef.current, WEAPONS.indexOf(to), index)
       if (!origin || !target) continue

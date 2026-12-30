@@ -3,9 +3,13 @@ import { expect, test as base, type Page } from "@playwright/test"
 
 export const WIDTHS = [360, 390, 768, 1024, 1280, 1440, 1920]
 
-/** Aviso que o próprio Playwright provoca no Firefox ao ler a página enquanto ela carrega. */
+/**
+ * O que o próprio Playwright provoca no Firefox: um aviso ao ler a página enquanto ela carrega e um
+ * erro interno dele ao encerrar um Worker.
+ */
 const isFromPlaywright = (text: string) =>
-  text.includes("Layout was forced") && text.includes("debugger eval code")
+  (text.includes("Layout was forced") && text.includes("debugger eval code")) ||
+  text.includes("chrome://juggler/")
 
 /** Toda página de teste reprova se houver erro ou aviso no console. */
 export const test = base.extend<{

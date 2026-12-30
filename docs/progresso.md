@@ -1,6 +1,6 @@
 # Progresso
 
-**Agora:** etapa 9, publicação.
+**Agora:** etapa 9, publicação. O código está em https://github.com/dryelleebelin/trocacao. Falta o projeto na Vercel.
 
 Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual com `referencia/`; commits feitos; branch unida à `main` com `--no-ff`; este arquivo atualizado.
 
@@ -81,7 +81,7 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 
 ### 9. Publicação
 
-- [ ] `docs: escreve README com decisões e limites`, com vídeo curto ou GIF
+- [x] `docs: escreve README com decisões e limites`, com vídeo curto ou GIF
 - [ ] Deploy na Vercel e teste no endereço público
 - [ ] `chore: prepara versão 1.0.0` e marca `v1.0.0`
 - [ ] Relatório final e roteiro de 5 minutos para o celular
@@ -100,48 +100,48 @@ A prova de cada um entra ao lado quando existir.
 
 **Funcionalidade**
 
-- [ ] Montar, tocar, arrumar, completar, desfazer, guardar, compartilhar e treinar no endereço público
-- [ ] Valores da seção 4 exatos
-- [ ] Som sem atraso acumulado em 2 minutos, até 5 ms, com registro por navegador
-- [ ] Treino completo termina no tempo certo, mesmo com pausas
-- [ ] Tudo funciona em modo avião depois da primeira visita
-- [ ] Sem áudio, armazenamento ou Wake Lock, o resto funciona
+- [ ] Montar, tocar, arrumar, completar, desfazer, guardar, compartilhar e treinar no endereço público. **Falta:** publicar. No build local, os testes de navegador passam
+- [x] Valores da seção 4 exatos. **Prova:** `npm test`, em `src/domain/combo/`
+- [x] Som sem atraso acumulado em 2 minutos, até 5 ms, com registro por navegador. **Prova:** `npm run test:audio`, 0 de 320 tempos perdidos e até 0,02 ms. Página livre e ocupada refeitas em 30/12/2026; com a aba oculta, vale a medição da etapa 3. Sem medição: Firefox com a aba oculta e Safari
+- [x] Treino completo termina no tempo certo, mesmo com pausas. **Prova:** round real de 1 minuto com pausa de 5 s, 5 ms de desvio; `e2e/train.spec.ts`
+- [ ] Tudo funciona em modo avião depois da primeira visita. **Falta:** conferir no celular. `e2e/offline.spec.ts` passa nos três navegadores, com o servidor derrubado
+- [x] Sem áudio, armazenamento ou Wake Lock, o resto funciona. **Prova:** `e2e/access.spec.ts`, `library.spec.ts` e `wake-lock.spec.ts`
 
 **Desempenho**
 
-- [ ] Lighthouse no celular: desempenho 95+, acessibilidade 100, boas práticas 95+, SEO 95+
-- [ ] Animação a 60 quadros por segundo
-- [ ] JavaScript inicial de até 120 KB comprimido
+- [ ] Lighthouse no celular: desempenho 95+, acessibilidade 100, boas práticas 95+, SEO 95+. **Falta:** medir no endereço público. Local: 97, 100, 100 e 100
+- [x] Animação a 60 quadros por segundo. **Prova:** 60 em 1280 e 1920 px e com o processador 6 vezes mais lento
+- [x] JavaScript inicial de até 120 KB comprimido. **Prova:** 90 KB com gzip, no `npm run build`
 
 **Qualidade visual**
 
-- [ ] Fidelidade à referência em 1280 e 390 px
-- [ ] Todos os estados com desenho próprio
-- [ ] Ícone, título, descrição e imagem de compartilhamento próprios
+- [x] Fidelidade à referência em 1280 e 390 px. **Prova:** comparação lado a lado, com as diferenças explicadas abaixo
+- [x] Todos os estados com desenho próprio. **Prova:** `e2e/states.spec.ts` e `library.spec.ts`
+- [ ] Ícone, título, descrição e imagem de compartilhamento próprios. **Falta:** conferir a imagem no endereço público, que ela precisa citar
 
 **Responsividade**
 
-- [ ] Sem rolagem horizontal nem texto cortado nas sete larguras e com zoom de 200%
+- [x] Sem rolagem horizontal nem texto cortado nas sete larguras e com zoom de 200%. **Prova:** `expectNoHorizontalScroll` em todas as telas e `e2e/states.spec.ts`
 
 **Acessibilidade**
 
-- [ ] Tudo pelo teclado, com foco visível e ordem lógica
-- [ ] Zero violação do axe
-- [ ] Contraste de 4,5:1 e 3:1, e nada só pela cor
-- [ ] Mudanças anunciadas e movimento reduzido respeitado
+- [x] Tudo pelo teclado, com foco visível e ordem lógica. **Prova:** `e2e/keyboard.spec.ts` e `compose.spec.ts`, em Chromium e Firefox
+- [x] Zero violação do axe. **Prova:** todas as telas e estados principais, nos três navegadores
+- [x] Contraste de 4,5:1 e 3:1, e nada só pela cor. **Prova:** texto, casas, controles e foco em `e2e/contrast.spec.ts`. **Exceção aceita em 30/12/2026:** a silhueta do lutador, de 2,0 a 4,2:1, porque a grade e o texto dizem o mesmo
+- [x] Mudanças anunciadas e movimento reduzido respeitado. **Prova:** `e2e/access.spec.ts`
 
 **Código e testes**
 
-- [ ] TypeScript estrito, sem código morto e sem aviso no console
-- [ ] Regras com 90% de linhas cobertas ou mais
-- [ ] Playwright em Chromium, Firefox e WebKit, computador e celular
-- [ ] GitHub Actions verde
+- [x] TypeScript estrito, sem código morto e sem aviso no console. **Prova:** `tsc -b`, `knip` e o console conferido em todo teste de navegador
+- [x] Regras com 90% de linhas cobertas ou mais. **Prova:** `npm run test:coverage`
+- [x] Playwright em Chromium, Firefox e WebKit, computador e celular. **Prova:** 308 passam em 30/12/2026, e 28 são pulados com o motivo escrito
+- [x] GitHub Actions verde. **Prova:** 8 trabalhos verdes em 30/12/2026, em https://github.com/dryelleebelin/trocacao/actions/runs/52765465935
 
 **Entrega**
 
-- [ ] No ar na Vercel, testado no endereço público
-- [ ] README completo
-- [ ] Nenhum segredo no histórico do Git
+- [ ] No ar na Vercel, testado no endereço público. **Falta:** publicar
+- [ ] README completo. **Falta:** o link do endereço público
+- [x] Nenhum segredo no histórico do Git. **Prova:** busca por chaves, senhas e arquivos `.env` em todos os commits
 
 ## O que o protótipo faz (medido em 29/12/2026)
 
@@ -196,16 +196,18 @@ Lado a lado em 1280 × 900 e 390 × 800: mesma composição, cores, fontes e med
 
 Antes e depois em `docs/visual/antes-e-depois.png`. O que a revisão crítica achou e o que mudou:
 
-| Problema                                                        | Correção                                                       |
-| --------------------------------------------------------------- | -------------------------------------------------------------- |
-| A barra do lado parecia um cursor de texto                      | A casa arredonda do lado que bate                              |
-| Toda miniatura de combo sem trava era igual                     | A altura da marca agora diz o golpe                            |
-| Metade da tela vazia em monitor alto, sobretudo em Treinar      | Lutador e grade crescem com a altura; o treino virou uma linha |
-| Botões de mais e menos soltos e em ordem estranha               | Lado a lado, com contorno e 52 px                              |
-| O cabeçalho pulava ao trocar de tela                            | Fica fixo no alto em todas                                     |
-| Treinar mostrava o nome sugerido, e não o do combo guardado     | Espera os combos guardados abrirem                             |
-| O nome sugerido ao guardar emendava com o que a pessoa digitava | Vem selecionado                                                |
-| Golpe de nome longo cortado no treino com a tela baixa          | A letra acompanha a largura                                    |
+| Problema                                                                   | Correção                                                       |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| A barra do lado parecia um cursor de texto                                 | A casa arredonda do lado que bate                              |
+| Toda miniatura de combo sem trava era igual                                | A altura da marca agora diz o golpe                            |
+| Metade da tela vazia em monitor alto, sobretudo em Treinar                 | Lutador e grade crescem com a altura; o treino virou uma linha |
+| Botões de mais e menos soltos e em ordem estranha                          | Lado a lado, com contorno e 52 px                              |
+| O cabeçalho pulava ao trocar de tela                                       | Fica fixo no alto em todas                                     |
+| Treinar mostrava o nome sugerido, e não o do combo guardado                | Espera os combos guardados abrirem                             |
+| O nome sugerido ao guardar emendava com o que a pessoa digitava            | Vem selecionado                                                |
+| Golpe de nome longo cortado no treino com a tela baixa                     | A letra acompanha a largura                                    |
+| Contorno de foco escuro nos botões claros, e cortado pela grade no celular | Creme em toda parte, com espaço para aparecer inteiro          |
+| "Completar" não dizia ao leitor de tela qual golpe entrou                  | O anúncio diz o tempo e o golpe                                |
 
 Desempenho, em servidor local com compressão. O número que vale é o do endereço público, na etapa 9.
 

@@ -19,13 +19,18 @@ export type ComboAction =
  */
 export type Draft = { readonly combo: Combo; readonly savedId: string | null }
 
-export type Move = { readonly index: number; readonly from: Weapon; readonly to: Weapon }
+export type Move = {
+  readonly index: number
+  /** Nulo quando o golpe entrou em uma pausa. */
+  readonly from: Weapon | null
+  readonly to: Weapon
+}
 
 export type ComboState = {
   readonly history: History<Draft>
   /** Pausas que "Completar" não pôde preencher, para a interface explicar. */
   readonly keptRests: readonly number[]
-  /** Golpes que a última ação trocou por conta própria. */
+  /** Golpes que a última ação trocou ou pôs por conta própria. */
   readonly moves: readonly Move[]
 }
 
@@ -84,7 +89,13 @@ export function comboReducer(state: ComboState, action: ComboAction): ComboState
     case "complete": {
       const { combo: completed, keptRests } = completeCombo(combo)
       const unchanged = keptRests.length === combo.steps.filter((step) => step === null).length
-      return { ...change(unchanged ? combo : completed), keptRests }
+      return {
+        ...change(unchanged ? combo : completed),
+        keptRests,
+        moves: completed.steps.flatMap((to, index) =>
+          to && combo.steps[index] === null ? [{ index, from: null, to }] : [],
+        ),
+      }
     }
     case "undo":
       return changeShowingMoves(undo(history))

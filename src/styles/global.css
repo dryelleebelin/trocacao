@@ -114,8 +114,9 @@ button:disabled {
   cursor: default;
 }
 
+/* Creme, e não a cor do texto: nos botões claros o texto é escuro e sumiria no cetim. */
 :focus-visible {
-  outline: 3px solid currentColor;
+  outline: 3px solid var(--cream);
   outline-offset: 3px;
 }
 
