@@ -127,7 +127,7 @@ A prova de cada um entra ao lado quando existir.
 
 - [x] Tudo pelo teclado, com foco visível e ordem lógica. **Prova:** `e2e/keyboard.spec.ts` e `compose.spec.ts`, em Chromium e Firefox
 - [x] Zero violação do axe. **Prova:** todas as telas e estados principais, nos três navegadores
-- [ ] Contraste de 4,5:1 e 3:1, e nada só pela cor. **Falta:** decidir a cor do lutador. Texto, casas, controles e foco passam em `e2e/contrast.spec.ts`. A silhueta, com as cores da especificação, vai de 2,0 a 4,2:1 sobre o cetim; short e luvas passam de 3:1
+- [x] Contraste de 4,5:1 e 3:1, e nada só pela cor. **Prova:** texto, casas, controles e foco em `e2e/contrast.spec.ts`. **Exceção aceita em 30/12/2026:** a silhueta do lutador, de 2,0 a 4,2:1, porque a grade e o texto dizem o mesmo
 - [x] Mudanças anunciadas e movimento reduzido respeitado. **Prova:** `e2e/access.spec.ts`
 
 **Código e testes**

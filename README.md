@@ -108,6 +108,7 @@ As regras têm testes de exemplo e de propriedade, com `fast-check`: arrumar nun
 - A regra do fluxo olha só o lado do corpo. Distância, guarda e defesa não entram.
 - Com a tela bloqueada, o sistema do celular pode calar o som. O tempo do treino continua certo na volta.
 - A tela só fica acesa onde o navegador tem Wake Lock.
+- A silhueta do lutador fica abaixo de 3:1 em partes do cetim. É uma escolha de cor: a grade e o texto dizem o mesmo que ele.
 - Os combos não passam sozinhos de um aparelho para outro. Para levar um, use o link.
 - O ritmo não foi medido no Safari: a versão do WebKit usada nos testes não tem Web Audio.
 

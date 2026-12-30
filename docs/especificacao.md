@@ -216,7 +216,8 @@ Pontos em que o texto aprovado admite mais de uma leitura. Aprovados com o plano
 
 ### Decisões tomadas durante o desenvolvimento
 
-Posteriores ao plano aprovado. Ainda não foram confirmadas por quem encomendou o projeto.
+Posteriores ao plano aprovado. As duas primeiras ainda não foram confirmadas por quem encomendou o projeto.
 
 1. **Trocar de base (29/12/2026).** Trocar para canhota espelha o combo inteiro: chute esquerdo vira chute direito, e assim por diante. Jab e direto mantêm o nome e trocam de lado. O fluxo fica igual, e um combo bom em uma base continua bom na outra.
 2. **Janela de 100 ms (29/12/2026).** Ela vale com a página visível e respondendo bem. Quando os tiques atrasam, cresce até 400 ms; com a página oculta, é de 1,5 s. Sem isso, a medição de 2 minutos perdeu uma batida em 320.
+3. **Contraste do lutador (30/12/2026, confirmada).** A silhueta mantém as cores da seção 3, mesmo ficando entre 2,0 e 4,2:1 sobre o cetim. É uma exceção ao critério de 3:1: a grade e o texto dizem o mesmo que o lutador, e short e luvas passam de 3:1.
