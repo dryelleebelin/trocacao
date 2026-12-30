@@ -4,6 +4,24 @@ import { expect, test } from "./helpers.ts"
 /** O anúncio escondido da tela Compor. O aviso de "guardado" é outro, e visível. */
 const announcement = (page: Page) => page.locator("p.sr-only[role=status]")
 
+/** Anota dentro da página os próximos tempos que acendem: espiar de fora pode perder algum. */
+const readBeats = (page: Page, count: number): Promise<number[]> =>
+  page.getByRole("grid").evaluate(
+    (grid, count) =>
+      new Promise<number[]>((resolve) => {
+        const beats: number[] = []
+        const look = () => {
+          const text = grid.querySelector("[role=columnheader][data-now]")?.textContent ?? ""
+          const beat = Number(/\d/.exec(text)?.[0])
+          if (beat && beat !== beats.at(-1)) beats.push(beat)
+          if (beats.length < count) requestAnimationFrame(look)
+          else resolve(beats)
+        }
+        look()
+      }),
+    count,
+  )
+
 for (const [name, block] of [
   [
     "sem Web Audio",
@@ -38,9 +56,9 @@ for (const [name, block] of [
     await expect(page.getByRole("alert")).toHaveText(
       "O navegador não liberou o som. O combo segue em silêncio.",
     )
-    for (const beat of ["Tempo 3", "Tempo 4"]) {
-      await expect(page.locator("[role=columnheader][data-now]")).toHaveText(beat)
-    }
+    const beats = await readBeats(page, 4)
+    const first = beats[0] ?? 0
+    expect(beats).toEqual([0, 1, 2, 3].map((step) => ((first - 1 + step) % 8) + 1))
     await page.getByRole("button", { name: "Parar" }).click()
 
     await page.getByRole("link", { name: "Treinar" }).click()
