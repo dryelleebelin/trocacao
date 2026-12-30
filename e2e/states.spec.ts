@@ -61,6 +61,8 @@ test("enquanto o aplicativo carrega, a marca já está no lugar", async ({ page 
   await page.goto("/", { waitUntil: "commit" })
   const boot = page.locator(".boot")
   await expect(boot).toBeVisible()
+  // O navegador só desenha depois do CSS. Antes dele, a medida é de uma tela que ninguém vê.
+  await page.waitForFunction(() => document.styleSheets.length > 0)
   const before = await boot.evaluate((element) => {
     const range = document.createRange()
     range.selectNodeContents(element)
