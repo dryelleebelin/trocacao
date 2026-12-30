@@ -17,7 +17,7 @@ export function ArrivalNotice() {
 }
 
 const MESSAGES = {
-  received: "Combo recebido por link. Toque, mude o que quiser e guarde se gostar.",
+  received: "Combo recebido por link. Ouça, mude o que quiser e guarde se gostar.",
   malformed: "O link está cortado ou foi alterado. Este é o combo inicial. Peça o link de novo.",
   newer:
     "O link foi feito em uma versão mais nova. Este é o combo inicial. Atualize a página e abra o link outra vez.",

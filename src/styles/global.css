@@ -30,6 +30,8 @@
   --veil: #4b05081c;
   /* Barra fixa de baixo, só no celular. */
   --bar-height: 0px;
+  /* 340 px na altura da referência. Em tela mais alta, o lutador cresce junto. */
+  --stage-height: clamp(340px, 340px + (100dvh - 900px) * 0.6, 640px);
 
   color-scheme: dark;
 }
@@ -171,10 +173,37 @@ input[type="range"]::-moz-range-thumb {
   white-space: nowrap;
 }
 
+/* A tela antes de o aplicativo abrir: só a marca, onde ela vai ficar. */
+.boot {
+  padding: 22px 32px;
+  font-size: 24px;
+  font-weight: 900;
+  font-stretch: 150%;
+  line-height: 1.45;
+  letter-spacing: -0.04em;
+}
+
+.boot-note {
+  position: absolute;
+  top: 80px;
+  max-width: 46ch;
+  padding: 0 32px;
+}
+
 @media (max-width: 820px) {
   /* Espaço para o botão fixo não cobrir o fim da página. */
   :root {
     --bar-height: 68px;
+  }
+
+  /* Abaixo do espaço do lutador, como em Compor. */
+  .boot {
+    padding: 268px 16px 0;
+  }
+
+  .boot-note {
+    top: 320px;
+    padding: 0 16px;
   }
 
   main:has(nav) {

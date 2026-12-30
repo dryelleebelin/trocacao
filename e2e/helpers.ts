@@ -8,9 +8,15 @@ const isFromPlaywright = (text: string) =>
   text.includes("Layout was forced") && text.includes("debugger eval code")
 
 /** Toda página de teste reprova se houver erro ou aviso no console. */
-export const test = base.extend<{ installs: boolean; noConsoleProblems: undefined }>({
+export const test = base.extend<{
+  installs: boolean
+  allowsConsoleErrors: boolean
+  noConsoleProblems: undefined
+}>({
   /** Só os testes sem internet instalam o aplicativo. Nos outros, o navegador é um sem essa função. */
   installs: [false, { option: true }],
+  /** Só para os testes que provocam um erro. */
+  allowsConsoleErrors: [false, { option: true }],
   page: async ({ page, installs }, use) => {
     if (!installs) {
       await page.addInitScript(() => {
@@ -20,7 +26,7 @@ export const test = base.extend<{ installs: boolean; noConsoleProblems: undefine
     await use(page)
   },
   noConsoleProblems: [
-    async ({ page }, use) => {
+    async ({ page, allowsConsoleErrors }, use) => {
       const problems: string[] = []
       page.on("pageerror", (error) => problems.push(error.message))
       page.on("console", (message) => {
@@ -28,7 +34,7 @@ export const test = base.extend<{ installs: boolean; noConsoleProblems: undefine
         if (["error", "warning"].includes(message.type())) problems.push(message.text())
       })
       await use(undefined)
-      expect(problems).toEqual([])
+      if (!allowsConsoleErrors) expect(problems).toEqual([])
     },
     { auto: true },
   ],

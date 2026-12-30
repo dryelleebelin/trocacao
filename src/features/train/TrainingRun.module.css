@@ -99,7 +99,7 @@
 
 .strike {
   min-height: 1em;
-  font-size: min(9.6vw, 17dvh);
+  font-size: min(8.6vw, 17dvh);
   font-weight: 900;
   font-stretch: 100%;
   line-height: 1;
@@ -194,5 +194,13 @@
     align-items: center;
     gap: 20px;
     padding-block: 6px;
+  }
+
+  .nextLabel {
+    white-space: nowrap;
+  }
+
+  .strike {
+    font-size: min(7vw, 15dvh);
   }
 }

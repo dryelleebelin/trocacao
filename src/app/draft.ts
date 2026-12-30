@@ -20,3 +20,8 @@ export function readDraft(): Draft | null {
 export const writeDraft = ({ combo, savedId }: Draft): void => {
   writeLocal("draft", { code: encodeCombo(combo), savedId } satisfies StoredDraft)
 }
+
+/** Para quando o combo aberto é a causa do erro. Os guardados não são tocados. */
+export const forgetDraft = (): void => {
+  writeLocal("draft", null)
+}

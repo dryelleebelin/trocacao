@@ -1,6 +1,6 @@
 # Progresso
 
-**Agora:** etapa 8, refinamento.
+**Agora:** etapa 9, publicação.
 
 Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual com `referencia/`; commits feitos; branch unida à `main` com `--no-ff`; este arquivo atualizado.
 
@@ -71,13 +71,13 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 
 ### 8. Refinamento
 
-- [ ] Todos os estados com desenho próprio
-- [ ] `fix(a11y): ...`
-- [ ] `perf: ...`
-- [ ] `feat: adiciona imagem de compartilhamento`
-- [ ] Revisão dos textos
-- [ ] Revisão crítica do visual, com antes e depois
-- [ ] Portão
+- [x] Todos os estados com desenho próprio
+- [x] `fix(a11y): ...`
+- [x] `perf: ...`
+- [x] `feat: adiciona imagem de compartilhamento`
+- [x] Revisão dos textos
+- [x] Revisão crítica do visual, com antes e depois
+- [x] Portão
 
 ### 9. Publicação
 
@@ -191,3 +191,24 @@ Lado a lado em 1280 × 900 e 390 × 800: mesma composição, cores, fontes e med
 - O teste derruba o servidor de verdade, em vez de simular: depois da primeira visita, compor, guardar, abrir link e treinar funcionam nos três navegadores.
 - Defeito achado pelo teste: na sessão da primeira visita, a versão nova entrava e recarregava a página sem perguntar. Corrigido com `clientsClaim`.
 - `npm audit` aponta 4 avisos moderados em `glob` e `minimatch`, que vêm do `workbox-build`. Só rodam no build, com caminhos do próprio projeto, e não vão para o navegador.
+
+## Refinamento (30/12/2026)
+
+Antes e depois em `docs/visual/antes-e-depois.png`. O que a revisão crítica achou e o que mudou:
+
+| Problema                                                        | Correção                                                       |
+| --------------------------------------------------------------- | -------------------------------------------------------------- |
+| A barra do lado parecia um cursor de texto                      | A casa arredonda do lado que bate                              |
+| Toda miniatura de combo sem trava era igual                     | A altura da marca agora diz o golpe                            |
+| Metade da tela vazia em monitor alto, sobretudo em Treinar      | Lutador e grade crescem com a altura; o treino virou uma linha |
+| Botões de mais e menos soltos e em ordem estranha               | Lado a lado, com contorno e 52 px                              |
+| O cabeçalho pulava ao trocar de tela                            | Fica fixo no alto em todas                                     |
+| Treinar mostrava o nome sugerido, e não o do combo guardado     | Espera os combos guardados abrirem                             |
+| O nome sugerido ao guardar emendava com o que a pessoa digitava | Vem selecionado                                                |
+| Golpe de nome longo cortado no treino com a tela baixa          | A letra acompanha a largura                                    |
+
+Desempenho, em servidor local com compressão. O número que vale é o do endereço público, na etapa 9.
+
+- Lighthouse no celular: desempenho com mediana 97 em cinco medições de Compor (90 a 98); 100 em acessibilidade, boas práticas e SEO em Compor, Treinar e Combos.
+- Animação: 60 quadros por segundo em 1280 e 1920 px e também no celular simulado com o processador 6 vezes mais lento, sem quadro acima de 34 ms.
+- JavaScript inicial: 90 KB com gzip.

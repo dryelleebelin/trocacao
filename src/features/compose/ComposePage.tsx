@@ -72,68 +72,70 @@ export function ComposePage() {
       <div className={styles.hero}>
         <section className={styles.answer}>
           <SiteHeader hasAction />
-          <h1 ref={heading} tabIndex={-1}>
-            {answer.title}
-          </h1>
-          <div className={styles.detail}>
-            <p>{answer.detail}</p>
-            {answer.note && <p className={styles.note}>{answer.note}</p>}
-          </div>
-          <div className={styles.actions}>
-            <Button
-              tone="gold"
-              className={styles.play}
-              onClick={togglePlay}
-              disabled={hits === 0 && !playing}
-            >
-              {playing ? "Parar" : "Tocar"}
-            </Button>
-            <Button
-              tone="cream"
-              className={styles.improve}
-              disabled={finished}
-              onClick={() => {
-                dispatch({ type: blocks.length > 0 ? "fix" : "complete" })
-              }}
-            >
-              {blocks.length > 0 ? "Arrumar o fluxo" : "Completar o combo"}
-            </Button>
-            <Button
-              tone="plain"
-              disabled={hits === 0}
-              onClick={() => {
-                dispatch({ type: "clear" })
-              }}
-            >
-              Limpar
-            </Button>
-            <span className={styles.history}>
-              <IconButton
-                label="Desfazer"
-                disabled={state.history.past.length === 0}
+          <div className={styles.body}>
+            <h1 ref={heading} tabIndex={-1}>
+              {answer.title}
+            </h1>
+            <div className={styles.detail}>
+              <p>{answer.detail}</p>
+              {answer.note && <p className={styles.note}>{answer.note}</p>}
+            </div>
+            <div className={styles.actions}>
+              <Button
+                tone="gold"
+                className={styles.play}
+                onClick={togglePlay}
+                disabled={hits === 0 && !playing}
+              >
+                {playing ? "Parar" : "Tocar"}
+              </Button>
+              <Button
+                tone="cream"
+                className={styles.improve}
+                disabled={finished}
                 onClick={() => {
-                  dispatch({ type: "undo" })
+                  dispatch({ type: blocks.length > 0 ? "fix" : "complete" })
                 }}
               >
-                <UndoIcon />
-              </IconButton>
-              <IconButton
-                label="Refazer"
-                disabled={state.history.future.length === 0}
+                {blocks.length > 0 ? "Arrumar o fluxo" : "Completar o combo"}
+              </Button>
+              <Button
+                tone="plain"
+                disabled={hits === 0}
                 onClick={() => {
-                  dispatch({ type: "redo" })
+                  dispatch({ type: "clear" })
                 }}
               >
-                <RedoIcon />
-              </IconButton>
-            </span>
+                Limpar
+              </Button>
+              <span className={styles.history}>
+                <IconButton
+                  label="Desfazer"
+                  disabled={state.history.past.length === 0}
+                  onClick={() => {
+                    dispatch({ type: "undo" })
+                  }}
+                >
+                  <UndoIcon />
+                </IconButton>
+                <IconButton
+                  label="Refazer"
+                  disabled={state.history.future.length === 0}
+                  onClick={() => {
+                    dispatch({ type: "redo" })
+                  }}
+                >
+                  <RedoIcon />
+                </IconButton>
+              </span>
+            </div>
+            <TempoControl
+              bpm={combo.bpm}
+              onChange={(bpm, gesture) => {
+                dispatch({ type: "bpm", bpm, gesture })
+              }}
+            />
           </div>
-          <TempoControl
-            bpm={combo.bpm}
-            onChange={(bpm, gesture) => {
-              dispatch({ type: "bpm", bpm, gesture })
-            }}
-          />
         </section>
         <div className={styles.stage}>
           <Fighter

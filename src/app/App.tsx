@@ -4,6 +4,7 @@ import { LibraryPage } from "../features/library/LibraryPage.tsx"
 import { NotFoundPage } from "../features/not-found/NotFoundPage.tsx"
 import { TrainPage } from "../features/train/TrainPage.tsx"
 import { ToastRegion } from "../ui/ToastRegion.tsx"
+import { ErrorBoundary } from "./ErrorBoundary.tsx"
 import { ComboProvider } from "./ComboProvider.tsx"
 import { library } from "./library.ts"
 import { paths, usePath } from "./router.ts"
@@ -13,12 +14,14 @@ export function App() {
     void library.load()
   }, [])
   return (
-    <ComboProvider>
-      <main>
-        <CurrentPage />
-      </main>
-      <ToastRegion />
-    </ComboProvider>
+    <ErrorBoundary>
+      <ComboProvider>
+        <main>
+          <CurrentPage />
+        </main>
+        <ToastRegion />
+      </ComboProvider>
+    </ErrorBoundary>
   )
 }
 

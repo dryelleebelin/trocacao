@@ -59,6 +59,10 @@ export function NameDialog({
           autoFocus
           maxLength={NAME_LIMIT}
           value={name}
+          // O nome já vem preenchido: digitar o substitui, e as setas o corrigem.
+          onFocus={(event) => {
+            event.target.select()
+          }}
           onChange={(event) => {
             setName(event.target.value)
           }}

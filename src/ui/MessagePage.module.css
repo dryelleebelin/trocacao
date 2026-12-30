@@ -40,3 +40,9 @@
     font-stretch: 110%;
   }
 }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
