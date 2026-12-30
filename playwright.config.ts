@@ -16,8 +16,6 @@ export default defineConfig({
     baseURL: `http://127.0.0.1:${PORT}`,
     locale: "pt-BR",
     trace: "retain-on-failure",
-    // Só os testes sem internet instalam o aplicativo; nos outros, o cache esconderia o build novo.
-    serviceWorkers: "block",
   },
   projects: [
     { name: "chromium-computador", use: { ...devices["Desktop Chrome"], ...desktop } },

@@ -9,7 +9,7 @@ const test = base.extend<{ site: Site }>({
     await site.close()
   },
 })
-test.use({ serviceWorkers: "allow" })
+test.use({ installs: true })
 
 const heading = (page: Page) => page.getByRole("heading", { level: 1 })
 const updateNotice = (page: Page) => page.getByText("Saiu uma versão nova.")

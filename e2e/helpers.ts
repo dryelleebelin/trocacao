@@ -3,13 +3,22 @@ import { expect, test as base, type Page } from "@playwright/test"
 
 export const WIDTHS = [360, 390, 768, 1024, 1280, 1440, 1920]
 
-/** Avisos que o Playwright provoca, e não o aplicativo. */
+/** Aviso que o próprio Playwright provoca no Firefox ao ler a página enquanto ela carrega. */
 const isFromPlaywright = (text: string) =>
-  text === "Service Worker registration blocked by Playwright" ||
-  (text.includes("Layout was forced") && text.includes("debugger eval code"))
+  text.includes("Layout was forced") && text.includes("debugger eval code")
 
 /** Toda página de teste reprova se houver erro ou aviso no console. */
-export const test = base.extend<{ noConsoleProblems: undefined }>({
+export const test = base.extend<{ installs: boolean; noConsoleProblems: undefined }>({
+  /** Só os testes sem internet instalam o aplicativo. Nos outros, o navegador é um sem essa função. */
+  installs: [false, { option: true }],
+  page: async ({ page, installs }, use) => {
+    if (!installs) {
+      await page.addInitScript(() => {
+        Reflect.deleteProperty(Navigator.prototype, "serviceWorker")
+      })
+    }
+    await use(page)
+  },
   noConsoleProblems: [
     async ({ page }, use) => {
       const problems: string[] = []
