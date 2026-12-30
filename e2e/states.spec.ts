@@ -73,6 +73,23 @@ test("enquanto o aplicativo carrega, a marca já está no lugar", async ({ page 
   expect(Math.abs((link?.x ?? 0) - before)).toBeLessThanOrEqual(1)
 })
 
+test("cada página informa o próprio endereço oficial, sem o combo do link", async ({ page }) => {
+  const canonical = page.locator("link[rel=canonical]")
+  for (const [address, path] of [
+    ["/treinar", "/treinar"],
+    ["/combos", "/combos"],
+    ["/?c=112726018o096", "/"],
+  ] as const) {
+    await page.goto(address)
+    await expect(heading(page)).toBeVisible()
+    await expect(canonical).toHaveCount(1)
+    expect(new URL((await canonical.getAttribute("href")) ?? "").pathname, address).toBe(path)
+    expect(new URL((await canonical.getAttribute("href")) ?? "").search, address).toBe("")
+  }
+  await page.getByRole("link", { name: "Treinar" }).click()
+  await expect(canonical).toHaveAttribute("href", /\/treinar$/)
+})
+
 test("título, descrição e ícones próprios", async ({ page, request }) => {
   await page.goto("/")
   await expect(page).toHaveTitle("Trocação: combos de Muay Thai no ritmo")
