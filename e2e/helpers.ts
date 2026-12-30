@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright"
-import { expect, test as base, type Page } from "@playwright/test"
+import { expect, test as base, type ConsoleMessage, type Page } from "@playwright/test"
 
 export const WIDTHS = [360, 390, 768, 1024, 1280, 1440, 1920]
 
@@ -10,6 +10,13 @@ export const WIDTHS = [360, 390, 768, 1024, 1280, 1440, 1920]
 const isFromPlaywright = (text: string) =>
   (text.includes("Layout was forced") && text.includes("debugger eval code")) ||
   text.includes("chrome://juggler/")
+
+/**
+ * No site publicado, a página não encontrada responde 404, e o navegador registra isso no console.
+ * Vale só para o endereço aberto: um arquivo que falte dentro da página continua reprovando.
+ */
+const isPageNotFound = (page: Page, message: ConsoleMessage) =>
+  message.text().includes("404") && message.location().url === page.url()
 
 /** Toda página de teste reprova se houver erro ou aviso no console. */
 export const test = base.extend<{
@@ -34,7 +41,7 @@ export const test = base.extend<{
       const problems: string[] = []
       page.on("pageerror", (error) => problems.push(error.message))
       page.on("console", (message) => {
-        if (isFromPlaywright(message.text())) return
+        if (isFromPlaywright(message.text()) || isPageNotFound(page, message)) return
         if (["error", "warning"].includes(message.type())) problems.push(message.text())
       })
       await use(undefined)
