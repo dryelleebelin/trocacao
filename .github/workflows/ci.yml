@@ -50,3 +50,16 @@ jobs:
         with:
           name: playwright-${{ matrix.navegador }}
           path: playwright-report
+
+  audio:
+    name: Precisão do ritmo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Os 2 minutos da especificação rodam no computador. Aqui basta detectar um retrocesso.
+      - run: npm run test:audio -- --project chromium --workers 1
+        env: { RHYTHM_SECONDS: 20 }

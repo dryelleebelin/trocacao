@@ -1,6 +1,6 @@
 # Progresso
 
-**Agora:** etapa 3, áudio.
+**Agora:** etapa 4, compor.
 
 Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual com `referencia/`; commits feitos; branch unida à `main` com `--no-ff`; este arquivo atualizado.
 
@@ -32,11 +32,11 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 
 ### 3. Áudio
 
-- [ ] `feat: agenda sons pelo relógio de áudio`
-- [ ] `feat: sintetiza as oito armas`
-- [ ] `test: mede precisão do ritmo`
-- [ ] Portão extra: 2 minutos a 160 batidas, em segundo plano e com o processador ocupado
-- [ ] Portão
+- [x] `feat: agenda sons pelo relógio de áudio`
+- [x] `feat: sintetiza as oito armas`
+- [x] `test: mede precisão do ritmo`
+- [x] Portão extra: 2 minutos a 160 batidas, em segundo plano e com o processador ocupado
+- [x] Portão
 
 ### 4. Compor
 
@@ -155,3 +155,21 @@ A prova de cada um entra ao lado quando existir.
 react 19.3.1, vite 8.4.6, @vitejs/plugin-react 6.4.0, typescript 6.0.3, typescript-eslint 8.79.0 (aceita TypeScript abaixo de 6.1), eslint 10.17.0, vitest 5.1.2, fast-check 5.0.1, @playwright/test 1.66.1, @axe-core/playwright 4.14.1, vite-plugin-pwa 2.0.0 (aceita Vite 8), idb 8.0.4, @fontsource-variable/anybody 6.0.1. Node 24.19.0.
 
 `eslint-plugin-jsx-a11y` 6.10.2 ainda não aceita ESLint 10. Fica de fora, e o axe cobre a acessibilidade nas telas reais.
+
+## Precisão do ritmo (medida em 29/12/2026)
+
+Dois minutos a 160 batidas, 320 tempos, no Windows 11. "Folga" é a menor antecedência com que um som foi agendado: enquanto for positiva, ele sai na hora certa.
+
+| Navegador | Condição                         | Tempos perdidos | Maior diferença | Folga  |
+| --------- | -------------------------------- | --------------- | --------------- | ------ |
+| Chromium  | página livre                     | 0               | 0,02 ms         | 84 ms  |
+| Chromium  | processador ocupado              | 0               | 0 ms            | 155 ms |
+| Chromium  | aba oculta                       | 0               | 0 ms            | 475 ms |
+| Chromium  | aba oculta e processador ocupado | 0               | 0 ms            | 475 ms |
+| Firefox   | página livre                     | 0               | 0 ms            | 70 ms  |
+| Firefox   | processador ocupado              | 0               | 0 ms            | 147 ms |
+
+- Com a aba oculta, um temporizador de 1 s da página chegou a esperar 58 s no Chromium. O ritmo não sente, porque quem marca o tempo é um Web Worker.
+- **Não medido:** Firefox com a aba oculta, porque o Firefox do Playwright mantém toda página visível. WebKit, porque a versão do Playwright para Windows vem sem Web Audio. O Safari de verdade fica para o teste no celular.
+- Na primeira medição, uma parada de mais de 100 ms engoliu 1 tempo em 320. Por isso a janela cresce quando os tiques atrasam.
+- O timbre foi conferido por números (volume, brilho, duração e lado). Ninguém ouviu ainda.
