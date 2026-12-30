@@ -1,0 +1,100 @@
+@font-face {
+  font-family: Anybody;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  src: url("@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2") format("woff2");
+}
+
+:root {
+  --satin-1: #a50d15;
+  --satin-2: #d81f22;
+  --satin-3: #b81018;
+  --satin-4: #e2302b;
+  --satin-5: #b30f17;
+  --satin-6: #c4121a;
+  --cream: #fff6e6;
+  --gold: #ffd45c;
+  --wine: #7c080e;
+  --pad: #a5141c;
+  --pad-dim: #8f0f16;
+  --on-gold: #4b0508;
+  --ink: #1b0203;
+
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--satin-6);
+  background-image: linear-gradient(
+    105deg,
+    var(--satin-1) 0,
+    var(--satin-2) 22%,
+    var(--satin-3) 41%,
+    var(--satin-4) 63%,
+    var(--satin-5) 82%,
+    var(--satin-6)
+  );
+  color: var(--cream);
+  font:
+    16px/1.45 Anybody,
+    sans-serif;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+fieldset {
+  border: 0;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
