@@ -1,13 +1,18 @@
 import { useEffect, useEffectEvent, useState, useSyncExternalStore } from "react"
 import { useCombo } from "../../app/combo-context.ts"
 import { player } from "../../app/player.ts"
-import { brand } from "../../config/brand.ts"
+import { usePreferences } from "../../app/preferences.ts"
+import { SiteHeader } from "../../app/SiteHeader.tsx"
 import { weaponLabels } from "../../config/labels.ts"
 import { analyze } from "../../domain/combo/flow.ts"
 import type { Weapon } from "../../domain/combo/weapons.ts"
 import { Fighter } from "../../fighter/Fighter.tsx"
 import { Button, IconButton } from "../../ui/Button.tsx"
 import { RedoIcon, UndoIcon } from "../../ui/icons.tsx"
+import { usePageHeading } from "../../ui/usePageHeading.ts"
+import { SaveButton } from "../library/SaveButton.tsx"
+import { ArrivalNotice } from "../share/ArrivalNotice.tsx"
+import { ShareButton } from "../share/ShareButton.tsx"
 import { answerFor } from "./answer.ts"
 import styles from "./ComposePage.module.css"
 import { CountIn } from "./CountIn.tsx"
@@ -22,7 +27,8 @@ export function ComposePage() {
   const { state, combo, dispatch } = useCombo()
   const { status, silent } = useSyncExternalStore(player.subscribe, player.getSnapshot)
   const [shownStep, setShownStep] = useState(INITIAL_STEP)
-  const [countIn, setCountIn] = useState(true)
+  const { countIn } = usePreferences()
+  const heading = usePageHeading("")
 
   const { blocks, hits } = analyze(combo)
   const answer = answerFor(combo, state.keptRests)
@@ -61,10 +67,13 @@ export function ComposePage() {
 
   return (
     <>
+      <ArrivalNotice />
       <div className={styles.hero}>
         <section className={styles.answer}>
-          <p className={styles.brand}>{brand.name}</p>
-          <h1>{answer.title}</h1>
+          <SiteHeader hasAction />
+          <h1 ref={heading} tabIndex={-1}>
+            {answer.title}
+          </h1>
           <div className={styles.detail}>
             <p>{answer.detail}</p>
             {answer.note && <p className={styles.note}>{answer.note}</p>}
@@ -74,7 +83,6 @@ export function ComposePage() {
               tone="gold"
               className={styles.play}
               onClick={togglePlay}
-              aria-pressed={playing}
               disabled={hits === 0 && !playing}
             >
               {playing ? "Parar" : "Tocar"}
@@ -174,9 +182,10 @@ export function ComposePage() {
         onStanceChange={(stance) => {
           dispatch({ type: "stance", stance })
         }}
-        countIn={countIn}
-        onCountInChange={setCountIn}
-      />
+      >
+        <SaveButton tone="cream" />
+        <ShareButton combo={combo} disabled={hits === 0} />
+      </Mixer>
       <p className="sr-only" role="status">
         {announce(state.moves, answer.title, answer.note)}
       </p>

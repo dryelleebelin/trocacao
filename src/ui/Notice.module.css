@@ -1,0 +1,31 @@
+.notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 6px 24px 6px 32px;
+  background: var(--ink);
+}
+
+.notice p {
+  flex: 1 1 220px;
+  padding: 8px 0;
+}
+
+.notice button {
+  min-height: 44px;
+}
+
+/* No celular, o texto divide a linha com o fechar, e a ação desce. */
+@media (max-width: 820px) {
+  .notice {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    justify-items: start;
+    padding: 6px 6px 10px 16px;
+  }
+
+  .notice > :last-child {
+    grid-area: 1 / 2;
+  }
+}

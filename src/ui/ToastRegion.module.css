@@ -1,0 +1,32 @@
+.region {
+  position: fixed;
+  z-index: 10;
+  right: 12px;
+  bottom: calc(12px + var(--bar-height) + env(safe-area-inset-bottom));
+  left: 12px;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 560px;
+  padding: 6px 6px 6px 18px;
+  border-radius: 4px;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--cream);
+  pointer-events: auto;
+}
+
+.toast p {
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.action {
+  flex: none;
+  min-height: 44px;
+}
