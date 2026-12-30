@@ -1,0 +1,17 @@
+.count {
+  position: absolute;
+  top: 0;
+  right: 4%;
+  font-size: clamp(120px, 17vw, 240px);
+  font-weight: 900;
+  font-stretch: 150%;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  pointer-events: none;
+}
+
+@media (max-width: 820px) {
+  .count {
+    font-size: 110px;
+  }
+}

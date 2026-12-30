@@ -1,6 +1,6 @@
 # Progresso
 
-**Agora:** etapa 4, compor.
+**Agora:** etapa 5, guardar e compartilhar.
 
 Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual com `referencia/`; commits feitos; branch unida à `main` com `--no-ff`; este arquivo atualizado.
 
@@ -40,13 +40,13 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 
 ### 4. Compor
 
-- [ ] `feat: cria grade de oito tempos`
-- [ ] `feat: anima lutador no ritmo`
-- [ ] `feat: mostra e corrige travas`
-- [ ] `feat: desfaz e refaz mudanças`
-- [ ] `fix(a11y): navega na grade pelas setas`
-- [ ] Portão extra: fidelidade à referência em 1280 e 390 px
-- [ ] Portão
+- [x] `feat: cria grade de oito tempos`
+- [x] `feat: anima lutador no ritmo`
+- [x] `feat: mostra e corrige travas`
+- [x] `feat: desfaz e refaz mudanças`
+- [x] `fix(a11y): navega na grade pelas setas`
+- [x] Portão extra: fidelidade à referência em 1280 e 390 px
+- [x] Portão
 
 ### 5. Guardar e compartilhar
 
@@ -173,3 +173,15 @@ Dois minutos a 160 batidas, 320 tempos, no Windows 11. "Folga" é a menor antece
 - **Não medido:** Firefox com a aba oculta, porque o Firefox do Playwright mantém toda página visível. WebKit, porque a versão do Playwright para Windows vem sem Web Audio. O Safari de verdade fica para o teste no celular.
 - Na primeira medição, uma parada de mais de 100 ms engoliu 1 tempo em 320. Por isso a janela cresce quando os tiques atrasam.
 - O timbre foi conferido por números (volume, brilho, duração e lado). Ninguém ouviu ainda.
+
+## Tela Compor e a referência (29/12/2026)
+
+Lado a lado em 1280 × 900 e 390 × 800: mesma composição, cores, fontes e medidas. O que mudou e por quê:
+
+- **Números dos tempos** no alto da grade: o título fala em "tempo 5", e sem eles era preciso contar casas.
+- **Contorno das casas vazias**: leva o limite delas de 1,2:1 a 3,3:1.
+- **Barra no lado que bate e × na trava**: a informação não depende só da cor.
+- **Véu escuro atrás do texto**, só na faixa clara do cetim: de 4,17:1 para pelo menos 4,5:1, medido pixel a pixel em sete larguras.
+- **"Tocar" fixo embaixo no celular**: fica sempre ao alcance do polegar.
+- **Faixa abaixo da grade** para base, metrônomo, contagem e volume, que o protótipo não tinha.
+- **O golpe começa antes da batida** e chega esticado junto com o som. No protótipo, ele saía na batida e chegava atrasado.

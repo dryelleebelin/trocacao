@@ -1,0 +1,3 @@
+/** Junta nomes de classe e ignora os vazios. */
+export const cx = (...names: (string | false | null | undefined)[]): string =>
+  names.filter(Boolean).join(" ")
