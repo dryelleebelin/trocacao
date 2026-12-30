@@ -46,6 +46,7 @@ test("treino completo: lutas, descansos, pausa e resumo no tempo certo", async (
   await jump(page, 600)
   expect(await secondsLeft(page)).toBe(frozen)
   await page.getByRole("button", { name: "Continuar" }).click()
+  await expect(page.getByRole("button", { name: "Pausar" })).toBeVisible()
 
   await jump(page, frozen - 5)
   await expect(page.getByText("Últimos 10 segundos.")).toBeAttached()
@@ -138,6 +139,7 @@ test("contraste nos ajustes, no round, no descanso e no resumo", async ({ page, 
     await page.getByRole("button", { name: "Pausar" }).click()
     await expectTextContrast(page, widths)
     await page.getByRole("button", { name: "Continuar" }).click()
+    await expect(page.getByRole("button", { name: "Pausar" })).toBeVisible()
   }
   await measurePaused()
   await jump(page, 172)
