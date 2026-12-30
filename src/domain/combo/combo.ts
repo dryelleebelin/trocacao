@@ -25,3 +25,6 @@ export const INITIAL_COMBO: Combo = {
   bpm: DEFAULT_BPM,
   stance: "orthodox",
 }
+
+export const clampBpm = (bpm: number): number =>
+  Math.min(MAX_BPM, Math.max(MIN_BPM, Math.round(bpm)))
