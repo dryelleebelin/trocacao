@@ -1,6 +1,6 @@
 # Progresso
 
-**Agora:** etapa 8, refinamento.
+**Agora:** etapa 9, publicação.
 
 Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual com `referencia/`; commits feitos; branch unida à `main` com `--no-ff`; este arquivo atualizado.
 
@@ -71,13 +71,13 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 
 ### 8. Refinamento
 
-- [ ] Todos os estados com desenho próprio
-- [ ] `fix(a11y): ...`
-- [ ] `perf: ...`
-- [ ] `feat: adiciona imagem de compartilhamento`
-- [ ] Revisão dos textos
-- [ ] Revisão crítica do visual, com antes e depois
-- [ ] Portão
+- [x] Todos os estados com desenho próprio
+- [x] `fix(a11y): ...`
+- [x] `perf: ...`
+- [x] `feat: adiciona imagem de compartilhamento`
+- [x] Revisão dos textos
+- [x] Revisão crítica do visual, com antes e depois
+- [x] Portão
 
 ### 9. Publicação
 
