@@ -52,7 +52,13 @@ export default defineConfig([
     rules: { "no-restricted-imports": ["error", { patterns: [FLOW_RULES] }] },
   },
   {
-    files: ["*.config.{js,ts}", "e2e/**/*.ts", "scripts/**/*.mjs"],
+    files: [
+      "*.config.{js,ts}",
+      "e2e/**/*.ts",
+      "tests-audio/**/*.ts",
+      "scripts/**/*.mjs",
+      "tests-audio/**/*.mjs",
+    ],
     languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
 ])
