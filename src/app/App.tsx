@@ -1,10 +1,12 @@
-import { brand } from "../config/brand.ts"
+import { ComposePage } from "../features/compose/ComposePage.tsx"
+import { ComboProvider } from "./ComboProvider.tsx"
 
 export function App() {
   return (
-    <main>
-      <h1>{brand.name}</h1>
-      <p>{brand.tagline}</p>
-    </main>
+    <ComboProvider>
+      <main>
+        <ComposePage />
+      </main>
+    </ComboProvider>
   )
 }

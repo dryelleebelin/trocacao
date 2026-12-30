@@ -1,0 +1,64 @@
+.button {
+  min-height: 50px;
+  padding: 0 20px;
+  border-radius: 4px;
+  font-weight: 800;
+  font-stretch: 112%;
+  touch-action: manipulation;
+}
+
+.gold {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+
+.cream {
+  background: var(--cream);
+  color: var(--on-gold);
+}
+
+.gold:hover:not(:disabled) {
+  background: #ffe08a;
+}
+
+.cream:hover:not(:disabled) {
+  background: #fff;
+}
+
+.plain {
+  min-height: 44px;
+  padding: 0 8px;
+  text-underline-offset: 4px;
+}
+
+.plain:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+/* Desativado perde o preenchimento, e não só a cor. */
+.gold:disabled,
+.cream:disabled {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--faded);
+  color: var(--faded);
+}
+
+.plain:disabled,
+.icon:disabled {
+  color: var(--faded);
+}
+
+.icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 4px;
+  touch-action: manipulation;
+}
+
+.icon:hover:not(:disabled) {
+  background: var(--shade);
+}
