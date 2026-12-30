@@ -3,6 +3,12 @@ import type { Timeline } from "./timeline.ts"
 /** Quanto do futuro fica agendado no relógio de áudio. Cobre atrasos de até 100 ms da página. */
 export const LOOKAHEAD_SECONDS = 0.1
 
+/**
+ * Com a página oculta ninguém edita o combo, então dá para agendar bem mais à frente e
+ * atravessar os freios que o navegador impõe em segundo plano.
+ */
+export const HIDDEN_LOOKAHEAD_SECONDS = 1.5
+
 /** Um som até este tanto atrasado ainda toca. Além disso, soaria fora do compasso. */
 const LATE_LIMIT_SECONDS = 0.03
 
@@ -24,11 +30,11 @@ export class Scheduler {
     this.nextBeat = options.firstBeat
   }
 
-  tick(now: number): void {
+  tick(now: number, lookahead = LOOKAHEAD_SECONDS): void {
     const { timeline, schedule } = this.options
     for (;;) {
       const time = timeline.timeOf(this.nextBeat)
-      if (time >= now + LOOKAHEAD_SECONDS) return
+      if (time >= now + lookahead) return
       if (time >= now - LATE_LIMIT_SECONDS) schedule(this.nextBeat, time)
       else this.missed++
       this.nextBeat++
