@@ -66,6 +66,12 @@ test("sabe quais golpes mudaram de linha, para a grade mostrar o caminho", () =>
   expect(run({ type: "toggle", index: 4, weapon: "jab" }).moves).toEqual([])
 })
 
+test("sabe qual golpe entrou em cada pausa, para o leitor de tela dizer", () => {
+  expect(run({ type: "fix" }, { type: "complete" }).moves).toEqual([
+    { index: 5, from: null, to: "elbowR" },
+  ])
+})
+
 describe("vínculo com o combo guardado", () => {
   const savedIdOf = (state: ReturnType<typeof run>) => state.history.present.savedId
 
