@@ -78,6 +78,7 @@ flowchart LR
 | Treino real de 1 minuto com pausa            | terminou com 5 ms de desvio                                                 |
 | Animação                                     | 60 quadros por segundo, também com o processador 6 vezes mais lento         |
 | JavaScript inicial                           | 90 KB com gzip                                                              |
+| Lighthouse no celular, no site publicado     | 100 em desempenho, acessibilidade, boas práticas e SEO, nas três telas      |
 
 Os detalhes, com o que cada navegador fez, estão em [docs/progresso.md](docs/progresso.md).
 

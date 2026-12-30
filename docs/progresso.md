@@ -1,6 +1,6 @@
 # Progresso
 
-**Agora:** etapa 9, publicação. O código está em https://github.com/dryelleebelin/trocacao. Falta o projeto na Vercel.
+**Agora:** etapa 9, publicação. O código está em https://github.com/dryelleebelin/trocacao. O site está em https://trocacao-ecru.vercel.app. Falta marcar a `v1.0.0`, com o CI verde, e o teste no celular.
 
 Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual com `referencia/`; commits feitos; branch unida à `main` com `--no-ff`; este arquivo atualizado.
 
@@ -82,15 +82,16 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 ### 9. Publicação
 
 - [x] `docs: escreve README com decisões e limites`, com vídeo curto ou GIF
-- [ ] Deploy na Vercel e teste no endereço público
-- [ ] `chore: prepara versão 1.0.0` e marca `v1.0.0`
+- [x] Deploy na Vercel e teste no endereço público: https://trocacao-ecru.vercel.app
+- [x] `chore: prepara versão 1.0.0`
+- [ ] Marca `v1.0.0`, com o CI verde
 - [ ] Relatório final e roteiro de 5 minutos para o celular
 - [ ] Portão
 
 ## Depende da Dryelle
 
-- [ ] Criar o repositório vazio no GitHub e passar o endereço
-- [ ] Criar o projeto na Vercel
+- [x] Criar o repositório vazio no GitHub e passar o endereço
+- [x] Criar o projeto na Vercel
 - [ ] Revisar as regras de fluxo com o treinador
 - [ ] Testar som, instalação e treino em um celular de verdade
 
@@ -100,16 +101,16 @@ A prova de cada um entra ao lado quando existir.
 
 **Funcionalidade**
 
-- [ ] Montar, tocar, arrumar, completar, desfazer, guardar, compartilhar e treinar no endereço público. **Falta:** publicar. No build local, os testes de navegador passam
+- [x] Montar, tocar, arrumar, completar, desfazer, guardar, compartilhar e treinar no endereço público. **Prova:** `E2E_URL=https://trocacao-ecru.vercel.app npx playwright test`, nos três navegadores, em 30/12/2026
 - [x] Valores da seção 4 exatos. **Prova:** `npm test`, em `src/domain/combo/`
 - [x] Som sem atraso acumulado em 2 minutos, até 5 ms, com registro por navegador. **Prova:** `npm run test:audio`, 0 de 320 tempos perdidos e até 0,02 ms. Página livre e ocupada refeitas em 30/12/2026; com a aba oculta, vale a medição da etapa 3. Sem medição: Firefox com a aba oculta e Safari
 - [x] Treino completo termina no tempo certo, mesmo com pausas. **Prova:** round real de 1 minuto com pausa de 5 s, 5 ms de desvio; `e2e/train.spec.ts`
-- [ ] Tudo funciona em modo avião depois da primeira visita. **Falta:** conferir no celular. `e2e/offline.spec.ts` passa nos três navegadores, com o servidor derrubado
+- [ ] Tudo funciona em modo avião depois da primeira visita. **Falta:** conferir no celular. `e2e/offline.spec.ts` passa nos três navegadores, com o servidor derrubado, e o endereço público funciona com a rede cortada em Chromium e Firefox
 - [x] Sem áudio, armazenamento ou Wake Lock, o resto funciona. **Prova:** `e2e/access.spec.ts`, `library.spec.ts` e `wake-lock.spec.ts`
 
 **Desempenho**
 
-- [ ] Lighthouse no celular: desempenho 95+, acessibilidade 100, boas práticas 95+, SEO 95+. **Falta:** medir no endereço público. Local: 97, 100, 100 e 100
+- [x] Lighthouse no celular: desempenho 95+, acessibilidade 100, boas práticas 95+, SEO 95+. **Prova:** 100 nas quatro notas em Compor, Treinar e Combos, no PageSpeed Insights, em 30/12/2026. Medido de um computador ocupado, o desempenho de Compor variou de 72 a 99
 - [x] Animação a 60 quadros por segundo. **Prova:** 60 em 1280 e 1920 px e com o processador 6 vezes mais lento
 - [x] JavaScript inicial de até 120 KB comprimido. **Prova:** 90 KB com gzip, no `npm run build`
 
@@ -117,7 +118,7 @@ A prova de cada um entra ao lado quando existir.
 
 - [x] Fidelidade à referência em 1280 e 390 px. **Prova:** comparação lado a lado, com as diferenças explicadas abaixo
 - [x] Todos os estados com desenho próprio. **Prova:** `e2e/states.spec.ts` e `library.spec.ts`
-- [ ] Ícone, título, descrição e imagem de compartilhamento próprios. **Falta:** conferir a imagem no endereço público, que ela precisa citar
+- [x] Ícone, título, descrição e imagem de compartilhamento próprios. **Prova:** `e2e/states.spec.ts` e o HTML público, que cita a `og.png` com o endereço completo
 
 **Responsividade**
 
@@ -134,13 +135,13 @@ A prova de cada um entra ao lado quando existir.
 
 - [x] TypeScript estrito, sem código morto e sem aviso no console. **Prova:** `tsc -b`, `knip` e o console conferido em todo teste de navegador
 - [x] Regras com 90% de linhas cobertas ou mais. **Prova:** `npm run test:coverage`
-- [x] Playwright em Chromium, Firefox e WebKit, computador e celular. **Prova:** 308 passam em 30/12/2026, e 28 são pulados com o motivo escrito
+- [x] Playwright em Chromium, Firefox e WebKit, computador e celular. **Prova:** 314 passam em 30/12/2026, e 28 são pulados com o motivo escrito
 - [x] GitHub Actions verde. **Prova:** 8 trabalhos verdes em 30/12/2026, em https://github.com/dryelleebelin/trocacao/actions/runs/52765465935
 
 **Entrega**
 
-- [ ] No ar na Vercel, testado no endereço público. **Falta:** publicar
-- [ ] README completo. **Falta:** o link do endereço público
+- [x] No ar na Vercel, testado no endereço público. **Prova:** https://trocacao-ecru.vercel.app, com os cabeçalhos de segurança e 404 em endereço que não existe
+- [x] README completo. **Prova:** `README.md`
 - [x] Nenhum segredo no histórico do Git. **Prova:** busca por chaves, senhas e arquivos `.env` em todos os commits
 
 ## O que o protótipo faz (medido em 29/12/2026)
