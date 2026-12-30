@@ -1,6 +1,6 @@
 # Progresso
 
-**Agora:** versão 1.0.0 publicada em https://trocacao-ecru.vercel.app, com o código em https://github.com/dryelleebelin/trocacao. Faltam o teste em um celular de verdade e a revisão do treinador.
+**Agora:** versão 1.0.0 publicada em https://trocacao-ecru.vercel.app, com o código em https://github.com/dryelleebelin/trocacao. Falta a revisão das regras pelo treinador.
 
 Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual com `referencia/`; commits feitos; branch unida à `main` com `--no-ff`; este arquivo atualizado.
 
@@ -93,7 +93,7 @@ Portão de toda etapa: tipos, lint, testes e build sem erro; comparação visual
 - [x] Criar o repositório vazio no GitHub e passar o endereço
 - [x] Criar o projeto na Vercel
 - [ ] Revisar as regras de fluxo com o treinador
-- [ ] Testar som, instalação e treino em um celular de verdade
+- [x] Testar som, instalação e treino em um celular de verdade: a Dryelle seguiu `docs/roteiro-celular.md` e tudo passou, em 30/12/2026
 
 ## Critérios de conclusão
 
@@ -105,7 +105,7 @@ A prova de cada um entra ao lado quando existir.
 - [x] Valores da seção 4 exatos. **Prova:** `npm test`, em `src/domain/combo/`
 - [x] Som sem atraso acumulado em 2 minutos, até 5 ms, com registro por navegador. **Prova:** `npm run test:audio`, 0 de 320 tempos perdidos e até 0,02 ms. Página livre e ocupada refeitas em 30/12/2026; com a aba oculta, vale a medição da etapa 3. Sem medição: Firefox com a aba oculta e Safari
 - [x] Treino completo termina no tempo certo, mesmo com pausas. **Prova:** round real de 1 minuto com pausa de 5 s, 5 ms de desvio; `e2e/train.spec.ts`
-- [ ] Tudo funciona em modo avião depois da primeira visita. **Falta:** conferir no celular. `e2e/offline.spec.ts` passa nos três navegadores, com o servidor derrubado, e o endereço público funciona com a rede cortada em Chromium e Firefox
+- [x] Tudo funciona em modo avião depois da primeira visita. **Prova:** conferido pela Dryelle em um celular, em 30/12/2026. `e2e/offline.spec.ts` passa nos três navegadores, com o servidor derrubado, e o endereço público funciona com a rede cortada em Chromium e Firefox
 - [x] Sem áudio, armazenamento ou Wake Lock, o resto funciona. **Prova:** `e2e/access.spec.ts`, `library.spec.ts` e `wake-lock.spec.ts`
 
 **Desempenho**
